@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="sxGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#4F46E5"/>
-    </linearGradient>
-  </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#sxGrad)"/>
-  <path d="M32 14L47 22.5V39.5L32 48L17 39.5V22.5L32 14Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M32 14V31M32 31L47 22.5M32 31L17 22.5M32 31V48" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#09090B" stroke="#27272A" stroke-width="2"/>
+  <path d="M32 14L47 22.5V39.5L32 48L17 39.5V22.5L32 14Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M32 14V31M32 31L47 22.5M32 31L17 22.5M32 31V48" stroke="#A1A1AA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="32" cy="31" r="4" fill="#FFFFFF"/>
 </svg>

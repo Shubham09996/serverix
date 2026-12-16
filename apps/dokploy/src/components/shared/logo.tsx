@@ -33,24 +33,29 @@ export const Logo = ({
 			fill="none"
 			className={className}
 		>
-			<rect x="4" y="4" width="56" height="56" rx="14" className="fill-primary" />
+			<rect
+				x="3"
+				y="3"
+				width="58"
+				height="58"
+				rx="14"
+				className="fill-zinc-950 stroke-zinc-700"
+				strokeWidth="2"
+			/>
 			<path
 				d="M32 14L47 22.5V39.5L32 48L17 39.5V22.5L32 14Z"
-				stroke="currentColor"
-				className="text-primary-foreground"
-				strokeWidth="3.2"
+				stroke="#FFFFFF"
+				strokeWidth="3"
 				strokeLinejoin="round"
 			/>
 			<path
 				d="M32 14V31M32 31L47 22.5M32 31L17 22.5M32 31V48"
-				stroke="currentColor"
-				className="text-primary-foreground"
-				strokeWidth="2.6"
+				stroke="#A1A1AA"
+				strokeWidth="2.4"
 				strokeLinecap="round"
 				strokeLinejoin="round"
-				opacity="0.9"
 			/>
-			<circle cx="32" cy="31" r="4" className="fill-primary-foreground" />
+			<circle cx="32" cy="31" r="4" fill="#FFFFFF" />
 		</svg>
 	);
 };

@@ -1040,7 +1040,7 @@ export default function Page({ children }: Props) {
 													className={cn(
 														"transition-colors",
 														isActive &&
-															"bg-primary/15 text-primary border border-primary/20 font-medium hover:bg-primary/20",
+															"bg-white/[0.08] text-white border border-white/[0.08] font-medium hover:bg-white/[0.1]",
 													)}
 												>
 													<Link
@@ -1079,7 +1079,7 @@ export default function Page({ children }: Props) {
 																		className={cn(
 														"transition-colors",
 														isActive &&
-															"bg-primary/15 text-primary border border-primary/20 font-medium hover:bg-primary/20",
+															"bg-white/[0.08] text-white border border-white/[0.08] font-medium hover:bg-white/[0.1]",
 													)}
 																	>
 																		<Link
@@ -1137,7 +1137,7 @@ export default function Page({ children }: Props) {
 													className={cn(
 														"transition-colors",
 														isActive &&
-															"bg-primary/15 text-primary border border-primary/20 font-medium hover:bg-primary/20",
+															"bg-white/[0.08] text-white border border-white/[0.08] font-medium hover:bg-white/[0.1]",
 													)}
 												>
 													<Link
@@ -1176,7 +1176,7 @@ export default function Page({ children }: Props) {
 																		className={cn(
 														"transition-colors",
 														isActive &&
-															"bg-primary/15 text-primary border border-primary/20 font-medium hover:bg-primary/20",
+															"bg-white/[0.08] text-white border border-white/[0.08] font-medium hover:bg-white/[0.1]",
 													)}
 																	>
 																		<Link

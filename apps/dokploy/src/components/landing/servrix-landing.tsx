@@ -1,20 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import {
-	Activity,
 	ArrowRight,
+	ArrowUpRight,
 	Check,
+	ChevronDown,
 	ChevronRight,
 	Database,
+	GitBranch,
 	Globe,
 	Layers,
 	Lock,
+	Minus,
 	Play,
-	Rocket,
+	RefreshCw,
 	Server,
-	Sparkles,
+	ShieldCheck,
 	Terminal,
-	X,
-	Zap,
 } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "~/components/shared/logo";
@@ -30,134 +31,125 @@ interface ServrixLandingProps {
 	logoLightUrl?: string;
 }
 
-const CONSOLE_PRESETS = [
+const SERVICES_PREVIEW = [
 	{
-		id: "react",
-		label: "React + Vite",
-		repo: "acme/laxminiwas-web",
+		name: "laxminiwas-web",
+		stack: "React + Vite",
 		branch: "main",
-		builder: "Nixpacks v1.41",
-		port: "80",
-		url: "https://laxminiwas.servrix.cloud",
-		logs: [
-			{ tag: "git", text: "Cloned acme/laxminiwas-web@main (commit 8f31a9c)" },
-			{ tag: "detect", text: "Detected Vite + React SPA (publish: dist)" },
-			{ tag: "build", text: "pnpm install && pnpm build  ✓ 14.2s" },
-			{ tag: "pack", text: "Packaged static assets into nginx:alpine" },
-			{ tag: "proxy", text: "Traefik TLS certificate issued (Let's Encrypt)" },
-			{ tag: "live", text: "Deployment live at https://laxminiwas.servrix.cloud" },
-		],
+		commit: "8f31a9c",
+		status: "Running",
+		domain: "app.servrix.cloud",
+		cpu: "4.2%",
+		ram: "128 MB",
+		duration: "14s",
 	},
 	{
-		id: "nextjs",
-		label: "Next.js SSR",
-		repo: "acme/commerce-app",
+		name: "billing-api",
+		stack: "Python FastAPI",
 		branch: "production",
-		builder: "Railpack v0.15",
-		port: "3000",
-		url: "https://shop.servrix.cloud",
-		logs: [
-			{ tag: "git", text: "Cloned acme/commerce-app@production (commit 4b90e2d)" },
-			{ tag: "detect", text: "Detected Next.js 16 App Router (Node 24)" },
-			{ tag: "build", text: "next build — 42 static & dynamic routes ✓ 21.8s" },
-			{ tag: "env", text: "Injected 12 AES-256 encrypted environment secrets" },
-			{ tag: "proxy", text: "Zero-downtime rolling swap on port 3000" },
-			{ tag: "live", text: "Deployment live at https://shop.servrix.cloud" },
-		],
+		commit: "c17d40a",
+		status: "Running",
+		domain: "api.servrix.cloud",
+		cpu: "9.8%",
+		ram: "256 MB",
+		duration: "19s",
 	},
 	{
-		id: "python",
-		label: "Python FastAPI",
-		repo: "acme/ai-gateway",
+		name: "client-portal",
+		stack: "Next.js 16",
 		branch: "main",
-		builder: "Nixpacks v1.41",
-		port: "8000",
-		url: "https://api.servrix.cloud",
-		logs: [
-			{ tag: "git", text: "Cloned acme/ai-gateway@main (commit c17d40a)" },
-			{ tag: "detect", text: "Detected Python 3.12 + requirements.txt" },
-			{ tag: "build", text: "Installed uvicorn, fastapi, pydantic ✓ 11.4s" },
-			{ tag: "net", text: "Connected internal network to postgres & redis" },
-			{ tag: "proxy", text: "Healthcheck /health 200 OK — Traefik route active" },
-			{ tag: "live", text: "Deployment live at https://api.servrix.cloud" },
-		],
+		commit: "4b90e2d",
+		status: "Running",
+		domain: "portal.servrix.cloud",
+		cpu: "6.1%",
+		ram: "312 MB",
+		duration: "22s",
 	},
 	{
-		id: "postgres",
-		label: "PostgreSQL 16",
-		repo: "Managed Database",
-		branch: "HA Volume",
-		builder: "Servrix Engine",
-		port: "5432",
-		url: "postgres://servrix:***@db.internal:5432/prod",
-		logs: [
-			{ tag: "vol", text: "Provisioned persistent volume pg-prod-data (NVMe)" },
-			{ tag: "init", text: "Initialized PostgreSQL 16 cluster with TLS" },
-			{ tag: "net", text: "Attached to private internal overlay network" },
-			{ tag: "cron", text: "Scheduled automated daily encrypted S3 backups" },
-			{ tag: "metric", text: "Live CPU, memory & IOPS telemetry active" },
-			{ tag: "live", text: "Ready: Internal connection string injected" },
-		],
+		name: "core-postgres",
+		stack: "PostgreSQL 16",
+		branch: "volume/nvme",
+		commit: "healthy",
+		status: "Running",
+		domain: "internal:5432",
+		cpu: "2.4%",
+		ram: "420 MB",
+		duration: "99.99%",
 	},
 ] as const;
 
-const WORKFLOW_STEPS = [
+const PIPELINE_LOGS = [
+	{ ts: "17:42:01", step: "FETCH", msg: "Pulling repository acme/laxminiwas-web@main (8f31a9c)" },
+	{ ts: "17:42:03", step: "ANALYZE", msg: "Detected Vite + React (Node 24) — output directory: dist/" },
+	{ ts: "17:42:11", step: "BUILD", msg: "pnpm install --frozen-lockfile && pnpm build (done in 8.1s)" },
+	{ ts: "17:42:14", step: "IMAGE", msg: "Packaged static assets into hardened nginx:alpine container" },
+	{ ts: "17:42:16", step: "PROXY", msg: "Traefik router updated & TLS certificate verified via Let's Encrypt" },
+	{ ts: "17:42:17", step: "LIVE", msg: "Zero-downtime rollout complete → https://app.servrix.cloud (200 OK)" },
+] as const;
+
+const PIPELINE_STAGES = [
 	{
-		step: "01",
-		title: "Connect",
-		headline: "Link your Git repository or Docker registry in seconds.",
-		description:
-			"Connect GitHub, GitLab, Bitbucket, Gitea, or raw Docker images with one click. Automatic webhook listeners trigger instant builds whenever your team pushes code.",
-		highlights: [
-			"Zero-config GitHub App & OAuth integration",
-			"Private repositories, monorepos & custom build paths",
-			"Instant preview deployments on every pull request",
-		],
+		num: "01",
+		label: "Connect Repository",
+		cmd: "git push origin main",
+		detail: "Link GitHub, GitLab, Bitbucket, or Gitea. Every push triggers a webhook build automatically.",
 	},
 	{
-		step: "02",
-		title: "Configure",
-		headline: "Auto-detected builds without fighting YAML or Dockerfiles.",
-		description:
-			"Servrix inspects your codebase and picks the optimal builder — Nixpacks, Railpack, Buildpacks, Static SPA, or your custom Dockerfile — while injecting encrypted secrets.",
-		highlights: [
-			"Auto-detects React, Vue, Angular, Next.js, Python, PHP & Go",
-			"Shared project & service-level environment variables",
-			"1-click PostgreSQL, MySQL, MariaDB, Redis & MongoDB",
-		],
+		num: "02",
+		label: "Auto-Analyze Stack",
+		cmd: "nixpacks detect ./",
+		detail: "Zero-config detection for React, Vue, Angular, Next.js, Python, PHP, Go, or custom Dockerfiles.",
 	},
 	{
-		step: "03",
-		title: "Operate",
-		headline: "Monitor, scale & debug from one unified dark console.",
-		description:
-			"Inspect real-time container logs, jump into an interactive web terminal, rotate SSL certificates automatically, and scale across remote servers without SSH headaches.",
-		highlights: [
-			"Automated Let's Encrypt HTTPS & custom domains",
-			"Live WebSocket logs, shell terminal & resource charts",
-			"Scheduled cron jobs, automated S3 backups & rollbacks",
-		],
+		num: "03",
+		label: "Provision & Route",
+		cmd: "traefik route --tls",
+		detail: "Isolated container deployment, encrypted env injection, private DB networking, and instant SSL.",
+	},
+	{
+		num: "04",
+		label: "Monitor & Scale",
+		cmd: "servrix logs --follow",
+		detail: "Real-time WebSocket logs, interactive browser shell, CPU/RAM metrics, and multi-node scaling.",
 	},
 ] as const;
 
-const STACKS = [
-	{ name: "React & Vite", kind: "Frontend SPA", tag: "Nixpacks / Static" },
-	{ name: "Next.js", kind: "Full-Stack SSR", tag: "Auto Node" },
-	{ name: "Vue & Nuxt", kind: "Frontend / SSR", tag: "Auto Detect" },
-	{ name: "Angular", kind: "Enterprise SPA", tag: "Nginx Dist" },
-	{ name: "Python", kind: "FastAPI / Django", tag: "Pip / Poetry" },
-	{ name: "PHP", kind: "Laravel / WordPress", tag: "Composer" },
-	{ name: "Node.js & Go", kind: "APIs & Workers", tag: "Railpack" },
-	{ name: "Docker & Compose", kind: "Multi-Container", tag: "Native Swarm" },
+const STACK_GROUPS = [
+	{
+		category: "Frontend Frameworks",
+		items: ["React (Vite / CRA)", "Next.js SSR", "Vue & Nuxt", "Angular", "Static HTML / Astro"],
+	},
+	{
+		category: "Backend Runtimes",
+		items: ["Node.js / TypeScript", "Python (FastAPI / Django)", "PHP (Laravel / Core)", "Go", "Ruby / Rust / Java"],
+	},
+	{
+		category: "Managed Databases",
+		items: ["PostgreSQL 16", "Redis / Valkey", "MySQL 8", "MariaDB", "MongoDB & LibSQL"],
+	},
+	{
+		category: "Deployment Modes",
+		items: ["Nixpacks Auto-Build", "Railpack", "Custom Dockerfile", "Docker Compose", "Private Docker Registry"],
+	},
 ] as const;
 
-const DATABASES = [
-	"PostgreSQL 16",
-	"Redis / Valkey",
-	"MySQL 8",
-	"MariaDB",
-	"MongoDB",
-	"LibSQL",
+const FAQS = [
+	{
+		q: "Do I need to write Dockerfiles or Kubernetes YAML for my clients?",
+		a: "No. Connect any GitHub repository and Servrix automatically detects the framework using Nixpacks or Railpack. If a repository already includes a Dockerfile or docker-compose.yml, Servrix builds and runs it natively.",
+	},
+	{
+		q: "Can one server run React, Vue, Angular, Python, and PHP apps together?",
+		a: "Yes. Every application runs in its own isolated container with dedicated environment variables, port mapping, and automatic reverse-proxy routing — so completely different client stacks run cleanly side by side.",
+	},
+	{
+		q: "How are custom domains and HTTPS certificates handled?",
+		a: "Point any domain A record to your server IP and add the domain in your app's Domains tab. Traefik automatically provisions and renews Let's Encrypt SSL certificates with HTTP-to-HTTPS redirection.",
+	},
+	{
+		q: "Can I add more servers as my client workload grows?",
+		a: "Yes. You can connect additional remote servers over SSH from the dashboard and deploy applications or databases directly onto dedicated client nodes while managing everything from one control plane.",
+	},
 ] as const;
 
 export const ServrixLanding = ({
@@ -168,12 +160,9 @@ export const ServrixLanding = ({
 	logoUrl,
 	logoLightUrl,
 }: ServrixLandingProps) => {
-	const [activePreset, setActivePreset] = useState<string>(CONSOLE_PRESETS[0].id);
-	const [activeStep, setActiveStep] = useState<number>(0);
-
-	const preset =
-		CONSOLE_PRESETS.find((p) => p.id === activePreset) ?? CONSOLE_PRESETS[0];
-	const currentStep = WORKFLOW_STEPS[activeStep] ?? WORKFLOW_STEPS[0];
+	const [consoleTab, setConsoleTab] = useState<"services" | "logs" | "metrics">("services");
+	const [appCount, setAppCount] = useState<number>(8);
+	const [openFaq, setOpenFaq] = useState<number | null>(0);
 
 	const primaryHref = isAuthenticated
 		? "/dashboard/home"
@@ -183,73 +172,55 @@ export const ServrixLanding = ({
 	const primaryLabel = isAuthenticated
 		? "Open Console"
 		: !isAdminPresent
-			? "Setup Your Server"
+			? "Setup Server"
 			: isCloud
-				? "Start Deploying Free"
-				: "Sign In to Console";
+				? "Deploy for Free"
+				: "Sign In";
+
+	const hoursSavedMonthly = appCount * 6;
+	const manualToolsReplaced = 7;
 
 	return (
-		<div className="min-h-screen bg-[#09090d] text-zinc-100 selection:bg-violet-500/30 selection:text-white overflow-x-hidden">
-			{/* Ambient Background Glow */}
-			<div
-				aria-hidden
-				className="pointer-events-none fixed inset-0 z-0"
-				style={{
-					backgroundImage:
-						"radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124, 58, 237, 0.24), transparent), radial-gradient(circle at 85% 30%, rgba(79, 70, 229, 0.12), transparent 40%)",
-				}}
-			/>
-
-			{/* Sticky Glass Navbar */}
-			<header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#09090d]/80 backdrop-blur-xl">
-				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-					<Link to="/" className="flex items-center gap-3">
+		<div className="min-h-screen bg-[#000000] text-zinc-100 antialiased selection:bg-white selection:text-black">
+			{/* Top Architectural Navigation */}
+			<header className="sticky top-0 z-50 border-b border-white/[0.08] bg-black/85 backdrop-blur-md">
+				<div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8">
+					<Link to="/" className="flex items-center gap-2.5">
 						<Logo
-							className="size-9"
+							className="size-7"
 							logoUrl={logoUrl}
 							logoLightUrl={logoLightUrl}
 						/>
-						<div className="flex items-center gap-2">
-							<span className="text-lg font-bold tracking-tight text-white">
-								{appName}
-							</span>
-							<span className="hidden sm:inline-flex items-center rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-300">
-								PaaS
-							</span>
-						</div>
+						<span className="text-[15px] font-semibold tracking-tight text-white">
+							{appName}
+						</span>
 					</Link>
 
-					<nav className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
-						<a
-							href="#comparison"
-							className="hover:text-white transition-colors"
-						>
-							Why {appName}
+					<nav className="hidden md:flex items-center gap-7 text-[13px] font-medium text-zinc-400">
+						<a href="#workflow" className="hover:text-white transition-colors">
+							Workflow
 						</a>
-						<a
-							href="#how-it-works"
-							className="hover:text-white transition-colors"
-						>
-							How It Works
+						<a href="#problem" className="hover:text-white transition-colors">
+							Comparison
+						</a>
+						<a href="#calculator" className="hover:text-white transition-colors">
+							Efficiency
 						</a>
 						<a href="#stacks" className="hover:text-white transition-colors">
 							Stacks
 						</a>
-						<a
-							href="#architecture"
-							className="hover:text-white transition-colors"
-						>
-							Platform
+						<a href="#faq" className="hover:text-white transition-colors">
+							FAQ
 						</a>
 					</nav>
 
-					<div className="flex items-center gap-2.5">
+					<div className="flex items-center gap-2">
 						{!isAuthenticated && isAdminPresent && (
 							<Button
 								asChild
 								variant="ghost"
 								size="sm"
-								className="text-zinc-300 hover:text-white hover:bg-white/[0.06]"
+								className="h-8 px-3 text-[13px] text-zinc-300 hover:text-white hover:bg-white/[0.07]"
 							>
 								<Link to="/login">Sign In</Link>
 							</Button>
@@ -257,7 +228,7 @@ export const ServrixLanding = ({
 						<Button
 							asChild
 							size="sm"
-							className="bg-violet-600 hover:bg-violet-500 text-white shadow-[0_0_24px_rgba(124,58,237,0.4)] border border-violet-400/30"
+							className="h-8 rounded-md bg-white px-3.5 text-[13px] font-medium text-black hover:bg-zinc-200 shadow-none"
 						>
 							<Link to={primaryHref} className="inline-flex items-center gap-1.5">
 								{primaryLabel}
@@ -268,182 +239,327 @@ export const ServrixLanding = ({
 				</div>
 			</header>
 
-			<main className="relative z-10">
-				{/* Hero Section */}
-				<section className="relative pt-16 pb-20 sm:pt-24 sm:pb-28">
+			<main>
+				{/* Hero Section — Pure Black Architectural Frame */}
+				<section className="relative border-b border-white/[0.08]">
+					{/* Subtle Top Spotlight (Monochrome White/Blue) */}
 					<div
 						aria-hidden
-						className="pointer-events-none absolute inset-0 opacity-[0.16]"
+						className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
 						style={{
-							backgroundImage:
-								"linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
-							backgroundSize: "48px 48px",
-							maskImage:
-								"radial-gradient(ellipse 75% 65% at 50% 35%, black, transparent)",
+							background:
+								"radial-gradient(60% 50% at 50% 0%, rgba(59, 130, 246, 0.14) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 100%)",
 						}}
 					/>
 
-					<div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+					<div className="relative mx-auto max-w-[1280px] border-x border-white/[0.06] px-4 pt-16 pb-16 sm:px-8 sm:pt-24 sm:pb-20">
 						<div className="mx-auto max-w-3xl text-center">
-							<div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1.5 text-xs font-medium text-violet-200">
-								<span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-								Zero-Config Cloud Deployment Engine &bull; Self-Hosted &amp; Multi-Node
-							</div>
+							<a
+								href="#workflow"
+								className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] px-3.5 py-1 text-xs font-medium text-zinc-300 hover:border-white/25 transition-colors"
+							>
+								<span className="size-1.5 rounded-full bg-emerald-400" />
+								<span>Automated Cloud Deployment Engine</span>
+								<span className="text-zinc-600">|</span>
+								<span className="text-white inline-flex items-center gap-0.5">
+									Explore <ChevronRight className="size-3" />
+								</span>
+							</a>
 
-							<h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl leading-[1.08]">
-								Deploying Software{" "}
-								<span className="bg-gradient-to-r from-violet-400 via-indigo-300 to-cyan-300 bg-clip-text text-transparent">
-									Shouldn&apos;t Be Hard.
+							<h1 className="mt-7 text-4xl font-bold tracking-[-0.03em] text-white sm:text-6xl sm:leading-[1.05]">
+								Deploy Your Project in Minutes.
+								<span className="block text-zinc-400 mt-1">
+									Zero DevOps Overhead.
 								</span>
 							</h1>
 
-							<p className="mt-6 text-base sm:text-lg leading-relaxed text-zinc-400">
-								Skip manual Dockerfiles, reverse-proxy configs, and brittle CI/CD scripts.
-								Connect your repository, let {appName} auto-build any stack, and ship to
-								production with instant SSL, databases, and real-time logs.
+							<p className="mx-auto mt-6 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-zinc-400">
+								Connect your GitHub repository, let {appName} detect your stack and
+								provision containers, SSL, and databases automatically — from first
+								commit to production on your own infrastructure.
 							</p>
 
-							<div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+							<div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
 								<Button
 									asChild
 									size="lg"
-									className="w-full sm:w-auto h-12 px-7 text-base bg-violet-600 hover:bg-violet-500 text-white shadow-[0_0_32px_rgba(124,58,237,0.45)] border border-violet-400/30"
+									className="w-full sm:w-auto h-11 rounded-md bg-white px-7 text-sm font-semibold text-black hover:bg-zinc-200 shadow-none"
 								>
 									<Link to={primaryHref} className="inline-flex items-center gap-2">
-										<Rocket className="size-4" />
 										{primaryLabel}
+										<ArrowRight className="size-4" />
 									</Link>
 								</Button>
 								<Button
 									asChild
 									variant="outline"
 									size="lg"
-									className="w-full sm:w-auto h-12 px-7 text-base border-white/15 bg-white/[0.03] text-zinc-200 hover:bg-white/[0.08] hover:text-white"
+									className="w-full sm:w-auto h-11 rounded-md border-white/15 bg-transparent px-7 text-sm font-medium text-zinc-200 hover:bg-white/[0.06] hover:text-white"
 								>
-									<a href="#how-it-works" className="inline-flex items-center gap-2">
+									<a href="#console-preview" className="inline-flex items-center gap-2">
 										<Play className="size-3.5" />
-										See How It Works
+										Live Platform Preview
 									</a>
 								</Button>
 							</div>
+
+							<div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-500">
+								<span>No Dockerfile required</span>
+								<span>&bull;</span>
+								<span>Auto-SSL via Traefik</span>
+								<span>&bull;</span>
+								<span>1-Click Postgres &amp; Redis</span>
+								<span>&bull;</span>
+								<span>Multi-Server Ready</span>
+							</div>
 						</div>
 
-						{/* Interactive Live Console Preview */}
-						<div className="mx-auto mt-14 max-w-5xl">
-							<div className="rounded-2xl border border-white/10 bg-[#101016]/95 p-2 shadow-[0_28px_90px_rgba(0,0,0,0.75),0_0_60px_rgba(124,58,237,0.14)] backdrop-blur-xl">
-								{/* Console Top Bar */}
-								<div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-4 py-3">
-									<div className="flex items-center gap-2">
-										<span className="size-3 rounded-full bg-rose-500/80" />
-										<span className="size-3 rounded-full bg-amber-400/80" />
-										<span className="size-3 rounded-full bg-emerald-400/80" />
-										<span className="ml-3 font-mono text-xs text-zinc-400">
-											{appName.toLowerCase()}-deploy &mdash; pipeline
+						{/* Full-Width Product Console Window */}
+						<div id="console-preview" className="mt-14 scroll-mt-20">
+							<div className="overflow-hidden rounded-xl border border-white/[0.12] bg-[#08080a] shadow-[0_30px_100px_rgba(0,0,0,0.9)]">
+								{/* Window Header */}
+								<div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0c0c0f] px-4 py-2.5">
+									<div className="flex items-center gap-3">
+										<div className="flex items-center gap-1.5">
+											<span className="size-2.5 rounded-full bg-zinc-700" />
+											<span className="size-2.5 rounded-full bg-zinc-700" />
+											<span className="size-2.5 rounded-full bg-zinc-700" />
+										</div>
+										<div className="h-4 w-px bg-white/10" />
+										<span className="font-mono text-xs text-zinc-400">
+											console.{appName.toLowerCase()}.cloud / production
 										</span>
 									</div>
-									<div className="flex flex-wrap items-center gap-1.5">
-										{CONSOLE_PRESETS.map((item) => (
+
+									<div className="flex items-center rounded-md border border-white/[0.08] bg-black p-0.5 text-xs">
+										{(
+											[
+												{ id: "services", label: "Active Services" },
+												{ id: "logs", label: "Build Stream" },
+												{ id: "metrics", label: "Node Metrics" },
+											] as const
+										).map((tab) => (
 											<button
-												key={item.id}
+												key={tab.id}
 												type="button"
-												onClick={() => setActivePreset(item.id)}
+												onClick={() => setConsoleTab(tab.id)}
 												className={cn(
-													"rounded-lg px-2.5 py-1 text-xs font-medium transition-all",
-													activePreset === item.id
-														? "bg-violet-600 text-white shadow-sm"
-														: "bg-white/[0.04] text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-200",
+													"rounded px-3 py-1 font-medium transition-colors",
+													consoleTab === tab.id
+														? "bg-white text-black"
+														: "text-zinc-400 hover:text-white",
 												)}
 											>
-												{item.label}
+												{tab.label}
 											</button>
 										))}
 									</div>
 								</div>
 
-								{/* Console Body */}
-								<div className="grid gap-4 p-4 lg:grid-cols-12">
-									<div className="lg:col-span-4 space-y-3 rounded-xl border border-white/[0.07] bg-[#0b0b10] p-4">
-										<div className="flex items-center justify-between">
-											<span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-												Deployment Spec
-											</span>
-											<span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400 border border-emerald-500/20">
-												<span className="size-1.5 rounded-full bg-emerald-400" />
-												Healthy
-											</span>
-										</div>
-										<div className="space-y-2.5 text-xs">
-											<div className="flex justify-between gap-2 border-b border-white/[0.05] pb-2">
-												<span className="text-zinc-500">Source</span>
-												<span className="font-mono text-zinc-200 truncate">
-													{preset.repo}
-												</span>
+								{/* Window Body */}
+								<div className="grid min-h-[340px] lg:grid-cols-12">
+									{/* Mini Mock Sidebar */}
+									<div className="hidden lg:flex lg:col-span-3 flex-col justify-between border-r border-white/[0.08] bg-[#060608] p-4">
+										<div className="space-y-1">
+											<div className="px-2 pb-2 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+												Workspace
 											</div>
-											<div className="flex justify-between gap-2 border-b border-white/[0.05] pb-2">
-												<span className="text-zinc-500">Branch</span>
-												<span className="font-mono text-violet-300">
-													{preset.branch}
-												</span>
-											</div>
-											<div className="flex justify-between gap-2 border-b border-white/[0.05] pb-2">
-												<span className="text-zinc-500">Builder</span>
-												<span className="font-mono text-zinc-200">
-													{preset.builder}
-												</span>
-											</div>
-											<div className="flex justify-between gap-2 border-b border-white/[0.05] pb-2">
-												<span className="text-zinc-500">Port</span>
-												<span className="font-mono text-zinc-200">
-													{preset.port}
-												</span>
-											</div>
-											<div className="pt-1">
-												<span className="text-zinc-500 block mb-1">
-													Live Endpoint
-												</span>
-												<div className="rounded-lg border border-violet-500/25 bg-violet-500/10 px-2.5 py-1.5 font-mono text-[11px] text-violet-200 truncate">
-													{preset.url}
+											{[
+												{ icon: Layers, label: "Projects", active: consoleTab === "services" },
+												{ icon: Terminal, label: "Deployments", active: consoleTab === "logs" },
+												{ icon: Server, label: "Cluster Nodes", active: consoleTab === "metrics" },
+												{ icon: Database, label: "Databases", active: false },
+												{ icon: Globe, label: "Domains & SSL", active: false },
+												{ icon: Lock, label: "Env Secrets", active: false },
+											].map((nav) => (
+												<div
+													key={nav.label}
+													className={cn(
+														"flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium",
+														nav.active
+															? "bg-white/[0.08] text-white border border-white/[0.08]"
+															: "text-zinc-500",
+													)}
+												>
+													<nav.icon className="size-3.5" />
+													<span>{nav.label}</span>
 												</div>
+											))}
+										</div>
+										<div className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-3 text-[11px]">
+											<div className="flex items-center justify-between text-zinc-400">
+												<span>Primary Node</span>
+												<span className="text-emerald-400 font-medium">Online</span>
+											</div>
+											<div className="mt-1 font-mono text-zinc-500">
+												55 GiB RAM &bull; Docker Swarm
 											</div>
 										</div>
 									</div>
 
-									<div className="lg:col-span-8 rounded-xl border border-white/[0.07] bg-[#07070b] p-4 font-mono text-xs">
-										<div className="mb-3 flex items-center justify-between text-[11px] text-zinc-500">
-											<span>REAL-TIME BUILD STREAM</span>
-											<span className="text-emerald-400">0 warnings &bull; 0 errors</span>
-										</div>
-										<div className="space-y-2.5">
-											{preset.logs.map((entry, idx) => (
-												<div
-													key={entry.tag}
-													className="flex items-start gap-3 leading-relaxed"
-												>
-													<span className="text-zinc-600 select-none w-5 text-right">
-														0{idx + 1}
-													</span>
-													<span
-														className={cn(
-															"shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase",
-															entry.tag === "live"
-																? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-																: "bg-white/[0.06] text-violet-300",
-														)}
-													>
-														{entry.tag}
-													</span>
-													<span
-														className={cn(
-															entry.tag === "live"
-																? "text-emerald-300 font-medium"
-																: "text-zinc-300",
-														)}
-													>
-														{entry.text}
+									{/* Main Console Content */}
+									<div className="lg:col-span-9 p-5 sm:p-6">
+										{consoleTab === "services" && (
+											<div>
+												<div className="mb-4 flex items-center justify-between">
+													<div>
+														<h3 className="text-sm font-semibold text-white">
+															Production Environment
+														</h3>
+														<p className="text-xs text-zinc-500">
+															4 services healthy &bull; Auto-deploy enabled on push
+														</p>
+													</div>
+													<span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400">
+														<span className="size-1.5 rounded-full bg-emerald-400" />
+														All Systems Operational
 													</span>
 												</div>
-											))}
-										</div>
+
+												<div className="divide-y divide-white/[0.07] rounded-lg border border-white/[0.08] bg-black/60">
+													{SERVICES_PREVIEW.map((svc) => (
+														<div
+															key={svc.name}
+															className="grid grid-cols-2 sm:grid-cols-12 items-center gap-3 px-4 py-3 text-xs"
+														>
+															<div className="col-span-1 sm:col-span-4 flex items-center gap-2.5 min-w-0">
+																<span className="size-2 rounded-full bg-emerald-400 shrink-0" />
+																<div className="min-w-0">
+																	<div className="font-medium text-white truncate">
+																		{svc.name}
+																	</div>
+																	<div className="text-[11px] text-zinc-500">
+																		{svc.stack}
+																	</div>
+																</div>
+															</div>
+															<div className="hidden sm:flex sm:col-span-3 items-center gap-1.5 font-mono text-[11px] text-zinc-400">
+																<GitBranch className="size-3 text-zinc-500" />
+																<span>{svc.branch}</span>
+																<span className="text-zinc-600">#{svc.commit}</span>
+															</div>
+															<div className="hidden sm:block sm:col-span-3 font-mono text-[11px] text-zinc-300 truncate">
+																{svc.domain}
+															</div>
+															<div className="col-span-1 sm:col-span-2 text-right font-mono text-[11px] text-zinc-400">
+																{svc.ram} &bull; {svc.cpu}
+															</div>
+														</div>
+													))}
+												</div>
+											</div>
+										)}
+
+										{consoleTab === "logs" && (
+											<div>
+												<div className="mb-4 flex items-center justify-between">
+													<div>
+														<h3 className="text-sm font-semibold text-white">
+															Deployment #48 &mdash; laxminiwas-web
+														</h3>
+														<p className="text-xs text-zinc-500">
+															Triggered by git push to main &bull; Nixpacks builder
+														</p>
+													</div>
+													<span className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400">
+														<RefreshCw className="size-3" />
+														Completed in 16s
+													</span>
+												</div>
+												<div className="space-y-2.5 rounded-lg border border-white/[0.08] bg-black p-4 font-mono text-xs">
+													{PIPELINE_LOGS.map((line) => (
+														<div
+															key={line.ts}
+															className="flex items-start gap-3 leading-relaxed"
+														>
+															<span className="text-zinc-600 shrink-0">
+																{line.ts}
+															</span>
+															<span
+																className={cn(
+																	"w-16 shrink-0 text-[11px] font-semibold",
+																	line.step === "LIVE"
+																		? "text-emerald-400"
+																		: "text-blue-400",
+																)}
+															>
+																[{line.step}]
+															</span>
+															<span
+																className={cn(
+																	line.step === "LIVE"
+																		? "text-emerald-300 font-medium"
+																		: "text-zinc-300",
+																)}
+															>
+																{line.msg}
+															</span>
+														</div>
+													))}
+												</div>
+											</div>
+										)}
+
+										{consoleTab === "metrics" && (
+											<div>
+												<div className="mb-4 flex items-center justify-between">
+													<div>
+														<h3 className="text-sm font-semibold text-white">
+															Server Telemetry &mdash; Production Node
+														</h3>
+														<p className="text-xs text-zinc-500">
+															Real-time container &amp; host utilization
+														</p>
+													</div>
+													<span className="font-mono text-xs text-zinc-400">
+														Uptime 99.98%
+													</span>
+												</div>
+												<div className="grid gap-3 sm:grid-cols-3 mb-4">
+													{[
+														{ label: "CPU Load", val: "14.2%", sub: "16 vCPU available" },
+														{ label: "Memory Used", val: "4.8 GiB", sub: "of 55 GiB total" },
+														{ label: "Disk Storage", val: "18.4 GiB", sub: "of 229 GiB NVMe" },
+													].map((m) => (
+														<div
+															key={m.label}
+															className="rounded-lg border border-white/[0.08] bg-black/70 p-3.5"
+														>
+															<div className="text-[11px] text-zinc-500">
+																{m.label}
+															</div>
+															<div className="mt-1 text-xl font-bold font-mono text-white">
+																{m.val}
+															</div>
+															<div className="mt-0.5 text-[11px] text-zinc-500">
+																{m.sub}
+															</div>
+														</div>
+													))}
+												</div>
+												<div className="rounded-lg border border-white/[0.08] bg-black p-4">
+													<div className="mb-2 flex justify-between text-[11px] font-mono text-zinc-500">
+														<span>TRAFFIC &amp; RESPONSE LATENCY (24H)</span>
+														<span className="text-emerald-400">p95: 18ms</span>
+													</div>
+													<svg
+														viewBox="0 0 600 80"
+														className="w-full h-20 overflow-visible"
+													>
+														<path
+															d="M0 62 L50 56 L100 58 L150 42 L200 48 L250 35 L300 39 L350 28 L400 32 L450 22 L500 26 L550 18 L600 20"
+															fill="none"
+															stroke="#3b82f6"
+															strokeWidth="2"
+														/>
+														<path
+															d="M0 62 L50 56 L100 58 L150 42 L200 48 L250 35 L300 39 L350 28 L400 32 L450 22 L500 26 L550 18 L600 20 L600 80 L0 80 Z"
+															fill="rgba(59, 130, 246, 0.1)"
+														/>
+													</svg>
+												</div>
+											</div>
+										)}
 									</div>
 								</div>
 							</div>
@@ -451,66 +567,60 @@ export const ServrixLanding = ({
 					</div>
 				</section>
 
-				{/* Manual Way vs Servrix Way (Kuberns Style) */}
-				<section id="comparison" className="border-t border-white/[0.06] py-20 sm:py-24">
-					<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-						<div className="mx-auto max-w-2xl text-center mb-14">
-							<p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-								Why Teams Switch
+				{/* Section 2: Problem vs Solution (Kuberns Architectural Split Grid) */}
+				<section id="problem" className="border-b border-white/[0.08]">
+					<div className="mx-auto max-w-[1280px] border-x border-white/[0.06]">
+						<div className="border-b border-white/[0.08] px-4 py-14 sm:px-8">
+							<p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+								01 / The Bottleneck
 							</p>
-							<h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-								From fragmented DevOps to one unified workflow
+							<h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
+								Your cloud pipeline shouldn&apos;t take more time than your product.
 							</h2>
-							<p className="mt-3 text-sm sm:text-base text-zinc-400">
-								Stop stitching together SSH scripts, reverse proxies, and log viewers.
-							</p>
 						</div>
 
-						<div className="grid gap-6 lg:grid-cols-2">
-							{/* Manual Way */}
-							<div className="rounded-2xl border border-white/[0.08] bg-[#101015] p-7">
-								<div className="mb-5 flex items-center justify-between">
-									<span className="text-sm font-semibold text-zinc-300">
-										The Manual Way
+						<div className="grid lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+							<div className="p-6 sm:p-10 bg-[#050506]">
+								<div className="flex items-center justify-between mb-6">
+									<span className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+										Manual DevOps Setup
 									</span>
-									<span className="rounded-full bg-rose-500/10 px-2.5 py-0.5 text-xs font-medium text-rose-400 border border-rose-500/20">
-										Hours of Setup
+									<span className="font-mono text-xs text-zinc-500">
+										~4–6 hrs per project
 									</span>
 								</div>
-								<ul className="space-y-3.5 text-sm text-zinc-400">
+								<ul className="space-y-4 text-sm text-zinc-400">
 									{[
-										"Write & maintain custom Dockerfiles for every client framework",
-										"Manually configure Nginx/Traefik server blocks & Let's Encrypt cron",
-										"Debug crashed containers by SSHing into servers & grepping logs",
-										"Manage separate scripts for Postgres backups, Redis, & env secrets",
-										"Maintain brittle GitHub Actions pipelines for every new project",
+										"Hand-writing Dockerfiles & multi-stage builds for every client stack",
+										"Configuring Nginx/Traefik server blocks & debugging SSL renewals",
+										"Managing separate CI runners, secret stores, and log aggregators",
+										"SSH-ing into production servers to inspect crashed containers",
+										"Manually provisioning and backing up PostgreSQL & Redis instances",
 									].map((item) => (
 										<li key={item} className="flex items-start gap-3">
-											<X className="size-4 text-rose-400 shrink-0 mt-0.5" />
+											<Minus className="size-4 text-zinc-600 shrink-0 mt-0.5" />
 											<span>{item}</span>
 										</li>
 									))}
 								</ul>
 							</div>
 
-							{/* Servrix Way */}
-							<div className="relative rounded-2xl border border-violet-500/35 bg-gradient-to-b from-violet-950/30 to-[#101016] p-7 shadow-[0_0_50px_rgba(124,58,237,0.12)]">
-								<div className="mb-5 flex items-center justify-between">
-									<span className="text-sm font-semibold text-white inline-flex items-center gap-2">
-										<Sparkles className="size-4 text-violet-400" />
-										The {appName} Way
+							<div className="p-6 sm:p-10 bg-[#08080b]">
+								<div className="flex items-center justify-between mb-6">
+									<span className="font-mono text-xs uppercase tracking-wider text-white">
+										{appName} Autopilot
 									</span>
-									<span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300 border border-emerald-500/30">
-										Live in Seconds
+									<span className="font-mono text-xs text-emerald-400">
+										~45 sec deploy
 									</span>
 								</div>
-								<ul className="space-y-3.5 text-sm text-zinc-200">
+								<ul className="space-y-4 text-sm text-zinc-200">
 									{[
-										"Auto-detects React, Vue, Angular, Next.js, Python, PHP & Docker",
-										"Automatic Traefik reverse proxy, custom domains & Let's Encrypt SSL",
-										"Real-time WebSocket build logs, container stats & browser terminal",
-										"1-click PostgreSQL, MySQL, MariaDB, Redis & MongoDB with S3 backups",
-										"Auto-deploy on git push with zero-downtime rollouts & rollbacks",
+										"Connect GitHub once — auto-detects React, Vue, Angular, Python, PHP & Node",
+										"Instant Traefik reverse proxy, custom domains & Let's Encrypt HTTPS",
+										"Built-in webhooks, encrypted env secrets, RBAC, and S3 backups",
+										"Live WebSocket build streams and in-browser container terminal",
+										"1-click managed PostgreSQL, MySQL, MariaDB, Redis & MongoDB",
 									].map((item) => (
 										<li key={item} className="flex items-start gap-3">
 											<Check className="size-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -523,258 +633,257 @@ export const ServrixLanding = ({
 					</div>
 				</section>
 
-				{/* 3-Step Flow: Connect -> Configure -> Operate */}
-				<section id="how-it-works" className="border-t border-white/[0.06] py-20 sm:py-24">
-					<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-						<div className="mx-auto max-w-2xl text-center mb-12">
-							<p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-								3-Step Pipeline
+				{/* Section 3: 4-Stage Automated Pipeline */}
+				<section id="workflow" className="border-b border-white/[0.08]">
+					<div className="mx-auto max-w-[1280px] border-x border-white/[0.06]">
+						<div className="border-b border-white/[0.08] px-4 py-14 sm:px-8">
+							<p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+								02 / How It Works
 							</p>
-							<h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-								Connect. Configure. Operate.
+							<h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+								From Git push to live HTTPS URL in four steps.
 							</h2>
 						</div>
 
-						<div className="grid gap-8 lg:grid-cols-12 items-start">
-							<div className="lg:col-span-5 space-y-3">
-								{WORKFLOW_STEPS.map((item, idx) => (
-									<button
-										key={item.step}
-										type="button"
-										onClick={() => setActiveStep(idx)}
-										className={cn(
-											"w-full text-left rounded-2xl border p-5 transition-all",
-											activeStep === idx
-												? "border-violet-500/50 bg-violet-500/10 shadow-[0_0_30px_rgba(124,58,237,0.12)]"
-												: "border-white/[0.07] bg-[#101015] hover:border-white/15",
-										)}
-									>
-										<div className="flex items-center justify-between">
-											<div className="flex items-center gap-3">
-												<span
-													className={cn(
-														"font-mono text-xs font-bold px-2 py-0.5 rounded",
-														activeStep === idx
-															? "bg-violet-600 text-white"
-															: "bg-white/[0.06] text-zinc-400",
-													)}
-												>
-													{item.step}
-												</span>
-												<span className="text-base font-semibold text-white">
-													{item.title}
-												</span>
-											</div>
-											<ChevronRight
-												className={cn(
-													"size-4 transition-transform",
-													activeStep === idx
-														? "text-violet-400 translate-x-0.5"
-														: "text-zinc-600",
-												)}
-											/>
-										</div>
-										<p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-											{item.headline}
-										</p>
-									</button>
-								))}
-							</div>
-
-							<div className="lg:col-span-7 rounded-2xl border border-white/10 bg-[#101016] p-7 sm:p-9">
-								<div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-300">
-									Step {currentStep.step} &bull; {currentStep.title}
-								</div>
-								<h3 className="mt-4 text-2xl font-bold text-white">
-									{currentStep.headline}
-								</h3>
-								<p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-400">
-									{currentStep.description}
-								</p>
-								<div className="mt-6 space-y-3 border-t border-white/[0.07] pt-6">
-									{currentStep.highlights.map((h) => (
-										<div key={h} className="flex items-center gap-3 text-sm text-zinc-200">
-											<div className="flex size-6 items-center justify-center rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 shrink-0">
-												<Check className="size-3.5" />
-											</div>
-											<span>{h}</span>
-										</div>
-									))}
-								</div>
-							</div>
-						</div>
-					</div>
-				</section>
-
-				{/* Supported Stacks & Databases */}
-				<section id="stacks" className="border-t border-white/[0.06] py-20 sm:py-24">
-					<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-						<div className="mx-auto max-w-2xl text-center mb-12">
-							<p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-								Any Language. Any Client.
-							</p>
-							<h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-								Built for modern full-stack teams
-							</h2>
-							<p className="mt-3 text-sm sm:text-base text-zinc-400">
-								Deploy every client stack from static SPAs to multi-container backends and managed databases.
-							</p>
-						</div>
-
-						<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-							{STACKS.map((stack) => (
+						<div className="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+							{PIPELINE_STAGES.map((stage) => (
 								<div
-									key={stack.name}
-									className="rounded-xl border border-white/[0.08] bg-[#101016] p-5 hover:border-violet-500/40 transition-colors"
+									key={stage.num}
+									className="flex flex-col justify-between p-6 sm:p-7 hover:bg-white/[0.02] transition-colors"
 								>
-									<div className="flex items-center justify-between">
-										<span className="text-sm font-semibold text-white">
-											{stack.name}
-										</span>
-										<span className="rounded bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-violet-300">
-											{stack.tag}
-										</span>
+									<div>
+										<div className="font-mono text-xs text-zinc-500">
+											{stage.num}
+										</div>
+										<h3 className="mt-3 text-base font-semibold text-white">
+											{stage.label}
+										</h3>
+										<p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+											{stage.detail}
+										</p>
 									</div>
-									<p className="mt-1.5 text-xs text-zinc-400">{stack.kind}</p>
+									<div className="mt-6 rounded border border-white/[0.08] bg-[#0a0a0c] px-3 py-2 font-mono text-[11px] text-zinc-300">
+										$ {stage.cmd}
+									</div>
 								</div>
 							))}
 						</div>
-
-						<div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0e0e14] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-							<div className="flex items-center gap-3">
-								<div className="flex size-10 items-center justify-center rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-300">
-									<Database className="size-5" />
-								</div>
-								<div>
-									<div className="text-sm font-semibold text-white">
-										1-Click Managed Databases
-									</div>
-									<div className="text-xs text-zinc-400">
-										Private overlay networking &amp; automated encrypted backups
-									</div>
-								</div>
-							</div>
-							<div className="flex flex-wrap gap-2">
-								{DATABASES.map((db) => (
-									<span
-										key={db}
-										className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200"
-									>
-										{db}
-									</span>
-								))}
-							</div>
-						</div>
 					</div>
 				</section>
 
-				{/* Coolify-Inspired Bento Platform Grid */}
-				<section id="architecture" className="border-t border-white/[0.06] py-20 sm:py-24">
-					<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-						<div className="mx-auto max-w-2xl text-center mb-12">
-							<p className="text-xs font-semibold uppercase tracking-widest text-violet-400">
-								Everything Included
-							</p>
-							<h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-								Production infrastructure out of the box
-							</h2>
-						</div>
+				{/* Section 4: Interactive Efficiency Calculator (Kuberns Signature) */}
+				<section id="calculator" className="border-b border-white/[0.08]">
+					<div className="mx-auto max-w-[1280px] border-x border-white/[0.06] px-4 py-16 sm:px-8 sm:py-20">
+						<div className="grid gap-10 lg:grid-cols-12 items-center">
+							<div className="lg:col-span-6">
+								<p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+									03 / Cloud Efficiency
+								</p>
+								<h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+									Scale client projects without scaling DevOps headcount.
+								</h2>
+								<p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-400">
+									Every new client stack normally costs hours of containerization,
+									SSL setup, and server maintenance. Estimate how much engineering
+									time {appName} gives back each month.
+								</p>
 
-						<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-							{[
-								{
-									icon: Globe,
-									title: "Traefik Reverse Proxy & SSL",
-									desc: "Automatic domain routing, Let's Encrypt HTTPS certificates, HTTP/3, and wildcard subdomains.",
-								},
-								{
-									icon: Terminal,
-									title: "Live Logs & Web Terminal",
-									desc: "Stream real-time build and container logs or open an interactive shell directly in your browser.",
-								},
-								{
-									icon: Server,
-									title: "Multi-Server Orchestration",
-									desc: "Connect unlimited remote VPS nodes via SSH and deploy apps across clusters from one dashboard.",
-								},
-								{
-									icon: Lock,
-									title: "Encrypted Secrets & RBAC",
-									desc: "Project & service-level env vars, role-based team access, 2FA, passkeys, and audit trails.",
-								},
-								{
-									icon: Activity,
-									title: "Server & Container Metrics",
-									desc: "Track CPU, RAM, disk, and network utilization in real time with instant health alerts.",
-								},
-								{
-									icon: Layers,
-									title: "Automated Backups & Crons",
-									desc: "Schedule S3-compatible database/volume backups, Docker cleanup, and recurring tasks.",
-								},
-							].map((feat) => (
-								<div
-									key={feat.title}
-									className="rounded-2xl border border-white/[0.08] bg-[#101016] p-6 hover:border-violet-500/35 transition-colors"
-								>
-									<div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-violet-500/15 border border-violet-500/25 text-violet-300">
-										<feat.icon className="size-5" />
+								<div className="mt-8 rounded-xl border border-white/[0.1] bg-[#070709] p-5">
+									<div className="flex items-center justify-between text-sm">
+										<span className="text-zinc-300 font-medium">
+											Active Apps &amp; Services
+										</span>
+										<span className="font-mono text-lg font-bold text-white">
+											{appCount} apps
+										</span>
 									</div>
-									<h3 className="text-base font-semibold text-white">
-										{feat.title}
-									</h3>
-									<p className="mt-2 text-sm leading-relaxed text-zinc-400">
-										{feat.desc}
+									<input
+										type="range"
+										min={1}
+										max={40}
+										value={appCount}
+										onChange={(e) => setAppCount(Number(e.target.value))}
+										className="mt-4 w-full accent-white cursor-pointer"
+									/>
+									<div className="mt-2 flex justify-between font-mono text-[11px] text-zinc-600">
+										<span>1 app</span>
+										<span>20 apps</span>
+										<span>40 apps</span>
+									</div>
+								</div>
+							</div>
+
+							<div className="lg:col-span-6 grid gap-4 sm:grid-cols-2">
+								<div className="rounded-xl border border-white/[0.1] bg-[#08080a] p-6">
+									<div className="font-mono text-xs text-zinc-500 uppercase">
+										DevOps Time Saved
+									</div>
+									<div className="mt-3 text-4xl font-bold tracking-tight text-white font-mono">
+										{hoursSavedMonthly} hrs
+									</div>
+									<p className="mt-2 text-xs text-zinc-400">
+										Saved every month on CI/CD, SSL renewals, and server config.
 									</p>
 								</div>
+								<div className="rounded-xl border border-white/[0.1] bg-[#08080a] p-6">
+									<div className="font-mono text-xs text-zinc-500 uppercase">
+										Tools Consolidated
+									</div>
+									<div className="mt-3 text-4xl font-bold tracking-tight text-white font-mono">
+										{manualToolsReplaced} → 1
+									</div>
+									<p className="mt-2 text-xs text-zinc-400">
+										Replaces external CI, proxy scripts, cron hosts, &amp; log tools.
+									</p>
+								</div>
+								<div className="sm:col-span-2 rounded-xl border border-white/[0.1] bg-[#08080a] p-6 flex items-center justify-between gap-4">
+									<div>
+										<div className="text-sm font-semibold text-white">
+											Zero Per-Seat Cloud Markup
+										</div>
+										<div className="mt-1 text-xs text-zinc-400">
+											Run on your own bare-metal or VPS servers with full root control.
+										</div>
+									</div>
+									<ShieldCheck className="size-6 text-emerald-400 shrink-0" />
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				{/* Section 5: Supported Stacks Matrix */}
+				<section id="stacks" className="border-b border-white/[0.08]">
+					<div className="mx-auto max-w-[1280px] border-x border-white/[0.06]">
+						<div className="border-b border-white/[0.08] px-4 py-14 sm:px-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+							<div>
+								<p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+									04 / Universal Runtime
+								</p>
+								<h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+									Every framework your clients ship.
+								</h2>
+							</div>
+							<p className="max-w-md text-sm text-zinc-400">
+								Built-in Nixpacks, Railpack, Paketo Buildpacks, Static Nginx, and native
+								Dockerfile execution.
+							</p>
+						</div>
+
+						<div className="grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+							{STACK_GROUPS.map((group) => (
+								<div key={group.category} className="p-6 sm:p-7">
+									<div className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-4">
+										{group.category}
+									</div>
+									<ul className="space-y-2.5 text-sm text-zinc-200">
+										{group.items.map((item) => (
+											<li
+												key={item}
+												className="flex items-center justify-between border-b border-white/[0.05] pb-2 last:border-0 last:pb-0"
+											>
+												<span>{item}</span>
+												<ArrowUpRight className="size-3.5 text-zinc-600" />
+											</li>
+										))}
+									</ul>
+								</div>
 							))}
 						</div>
 					</div>
 				</section>
 
-				{/* Final CTA Banner */}
-				<section className="border-t border-white/[0.06] py-20">
-					<div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-						<div className="relative overflow-hidden rounded-3xl border border-violet-500/35 bg-gradient-to-br from-violet-950/60 via-[#121020] to-[#0b0b12] px-6 py-14 text-center sm:px-12 shadow-[0_0_80px_rgba(124,58,237,0.18)]">
-							<h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-								Ready to deploy with {appName}?
-							</h2>
-							<p className="mx-auto mt-3 max-w-xl text-sm sm:text-base text-zinc-300">
-								Launch your applications, databases, and client workspaces in minutes on your own infrastructure.
-							</p>
-							<div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-								<Button
-									asChild
-									size="lg"
-									className="h-12 px-8 text-base bg-violet-600 hover:bg-violet-500 text-white shadow-[0_0_32px_rgba(124,58,237,0.45)]"
-								>
-									<Link to={primaryHref} className="inline-flex items-center gap-2">
-										<Zap className="size-4" />
-										{primaryLabel}
-									</Link>
-								</Button>
+				{/* Section 6: FAQ Accordion */}
+				<section id="faq" className="border-b border-white/[0.08]">
+					<div className="mx-auto max-w-[1280px] border-x border-white/[0.06] px-4 py-16 sm:px-8 sm:py-20">
+						<div className="grid gap-10 lg:grid-cols-12">
+							<div className="lg:col-span-4">
+								<p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+									05 / FAQ
+								</p>
+								<h2 className="mt-3 text-3xl font-bold tracking-tight text-white">
+									Common questions.
+								</h2>
+								<p className="mt-3 text-sm text-zinc-400">
+									Everything you need to know about running {appName} in production.
+								</p>
 							</div>
+
+							<div className="lg:col-span-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+								{FAQS.map((item, idx) => {
+									const isOpen = openFaq === idx;
+									return (
+										<div key={item.q}>
+											<button
+												type="button"
+												onClick={() => setOpenFaq(isOpen ? null : idx)}
+												className="flex w-full items-center justify-between py-5 text-left text-sm sm:text-base font-medium text-white hover:text-zinc-300 transition-colors"
+											>
+												<span>{item.q}</span>
+												<ChevronDown
+													className={cn(
+														"size-4 text-zinc-500 shrink-0 transition-transform",
+														isOpen && "rotate-180 text-white",
+													)}
+												/>
+											</button>
+											{isOpen && (
+												<p className="pb-5 text-sm leading-relaxed text-zinc-400">
+													{item.a}
+												</p>
+											)}
+										</div>
+									);
+								})}
+							</div>
+						</div>
+					</div>
+				</section>
+
+				{/* Final CTA */}
+				<section className="border-b border-white/[0.08]">
+					<div className="mx-auto max-w-[1280px] border-x border-white/[0.06] px-4 py-20 text-center sm:px-8">
+						<h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+							Start deploying in minutes.
+						</h2>
+						<p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-zinc-400">
+							Open your {appName} console, connect GitHub, and push your first application live.
+						</p>
+						<div className="mt-8 flex items-center justify-center gap-3">
+							<Button
+								asChild
+								size="lg"
+								className="h-11 rounded-md bg-white px-8 text-sm font-semibold text-black hover:bg-zinc-200 shadow-none"
+							>
+								<Link to={primaryHref} className="inline-flex items-center gap-2">
+									{primaryLabel}
+									<ArrowRight className="size-4" />
+								</Link>
+							</Button>
 						</div>
 					</div>
 				</section>
 			</main>
 
-			<footer className="relative z-10 border-t border-white/[0.07] py-8">
-				<div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 text-xs text-zinc-500">
+			<footer className="bg-black py-8">
+				<div className="mx-auto flex max-w-[1280px] flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-8 text-xs text-zinc-500">
 					<div className="flex items-center gap-2.5">
-						<Logo className="size-6" logoUrl={logoUrl} logoLightUrl={logoLightUrl} />
-						<span className="font-medium text-zinc-300">{appName} Cloud</span>
-						<span>&bull; Self-Hosted PaaS</span>
+						<Logo className="size-5" logoUrl={logoUrl} logoLightUrl={logoLightUrl} />
+						<span className="font-medium text-zinc-300">{appName}</span>
+						<span>&bull; Cloud Deployment Platform</span>
 					</div>
 					<div className="flex items-center gap-6">
-						<Link to="/login" className="hover:text-zinc-200 transition-colors">
-							Console Login
+						<Link to="/login" className="hover:text-white transition-colors">
+							Console
 						</Link>
-						<a href="#how-it-works" className="hover:text-zinc-200 transition-colors">
-							Pipeline
+						<a href="#workflow" className="hover:text-white transition-colors">
+							Workflow
 						</a>
-						<a href="#stacks" className="hover:text-zinc-200 transition-colors">
-							Supported Stacks
+						<a href="#stacks" className="hover:text-white transition-colors">
+							Stacks
+						</a>
+						<a href="#faq" className="hover:text-white transition-colors">
+							FAQ
 						</a>
 					</div>
 				</div>
