@@ -120,7 +120,7 @@ export const AgentSettings = ({ serverId }: Props) => {
 							name="url"
 							render={({ field }) => (
 								<FormItem>
-									<FormLabel>Serverix URL</FormLabel>
+									<FormLabel>Servrix URL</FormLabel>
 									<FormControl>
 										<Input {...field} />
 									</FormControl>

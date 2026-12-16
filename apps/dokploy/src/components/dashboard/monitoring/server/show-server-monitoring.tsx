@@ -215,7 +215,7 @@ export const ShowServerMonitoring = ({ serverId }: Props) => {
 				<div className="flex flex-wrap items-start justify-between gap-4">
 					<div className="space-y-2">
 						<h2 className="text-2xl font-bold tracking-tight">
-							{data.info?.hostname || "Serverix Server"}
+							{data.info?.hostname || "Servrix Server"}
 						</h2>
 						<div className="flex flex-wrap items-center gap-x-4 gap-y-2">
 							<span className="flex items-center gap-1.5 text-sm">

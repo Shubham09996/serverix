@@ -193,7 +193,7 @@ const Register = () => {
 								}
 							/>
 						</Link>
-						{isCloud ? "Create your Serverix account" : "Setup the Serverix server"}
+						{isCloud ? "Create your Servrix account" : "Setup the Servrix server"}
 					</CardTitle>
 					<CardDescription className="text-center">
 						{isCloud
@@ -269,7 +269,7 @@ const Register = () => {
 												<FormItem>
 													<FormLabel>Email</FormLabel>
 													<FormControl>
-														<Input placeholder="admin@serverix.cloud" {...field} />
+														<Input placeholder="admin@servrix.cloud" {...field} />
 													</FormControl>
 													<FormMessage />
 												</FormItem>
@@ -332,7 +332,7 @@ const Register = () => {
 								)}
 
 								<div className="mt-4 text-center text-sm flex flex-row justify-center gap-2 text-muted-foreground">
-									Serverix Cloud PaaS
+									Servrix Cloud PaaS
 								</div>
 							</div>
 						</CardContent>

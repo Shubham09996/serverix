@@ -27,12 +27,12 @@ export const DEFAULT_UPDATE_DATA: IUpdateData = {
 	updateAvailable: false,
 };
 
-/** Returns current Dokploy docker image tag or `latest` by default. */
+/** Returns current Servrix docker image tag or `latest` by default. */
 export const getDokployImageTag = () => {
 	return process.env.RELEASE_TAG || "latest";
 };
 
-/** Returns Dokploy docker service image digest */
+/** Returns Servrix docker service image digest */
 export const getServiceImageDigest = async () => {
 	const { stdout } = await execAsync(
 		"docker service inspect dokploy --format '{{.Spec.TaskTemplate.ContainerSpec.Image}}'",
@@ -449,7 +449,7 @@ export const togglePanelPort = async (enable: boolean) => {
 	const resourceType = await getDockerResourceType("dokploy");
 	if (resourceType !== "service") {
 		throw new Error(
-			"The Dokploy panel is not running as a Docker Swarm service, the port can't be managed from the UI",
+			"The Servrix panel is not running as a Docker Swarm service, the port can't be managed from the UI",
 		);
 	}
 	const publishFlag = enable
@@ -479,7 +479,7 @@ export const checkPortInUse = async (
 		}
 
 		// Check if port is in use by a host-level service (non-Docker)
-		// Dokploy runs inside a container, so we spawn an ephemeral container
+		// Servrix runs inside a container, so we spawn an ephemeral container
 		// with --net=host to share the host's network stack and use nc -z to
 		// check if something is listening on the port
 		const hostCommand = `docker run --rm --net=host busybox sh -c 'nc -z 0.0.0.0 ${port} 2>/dev/null && echo in_use || echo free'`;

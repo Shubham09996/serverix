@@ -123,7 +123,7 @@ const toggleOptions = [
 ] as const;
 
 interface HandleNetworkProps {
-	/** Target server; undefined creates on the local Serverix server */
+	/** Target server; undefined creates on the local Servrix server */
 	serverId?: string;
 	children?: React.ReactNode;
 }

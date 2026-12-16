@@ -176,7 +176,7 @@ export async function createDigitalOceanVpc(params: {
 		body: {
 			name: params.name,
 			region: params.region,
-			description: "Dokploy cloud servers",
+			description: "Servrix cloud servers",
 		},
 	});
 	return data!.vpc!.id!;

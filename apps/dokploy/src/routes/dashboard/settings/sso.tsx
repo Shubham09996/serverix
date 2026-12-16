@@ -39,7 +39,7 @@ function Page() {
 							lockedProps={{
 								title: "Enterprise SSO",
 								description:
-									"Single sign-on (SSO) with OIDC and SAML is part of Serverix Enterprise. Add a valid license to configure it.",
+									"Single sign-on (SSO) with OIDC and SAML is part of Servrix Enterprise. Add a valid license to configure it.",
 								ctaLabel: "Go to License",
 							}}
 						>
@@ -53,7 +53,7 @@ function Page() {
 							lockedProps={{
 								title: "Application Authentication",
 								description:
-									"Protect deployed applications behind an OIDC SSO gate (oauth2-proxy). Part of Serverix Enterprise.",
+									"Protect deployed applications behind an OIDC SSO gate (oauth2-proxy). Part of Servrix Enterprise.",
 								ctaLabel: "Go to License",
 							}}
 						>
@@ -68,7 +68,7 @@ function Page() {
 								lockedProps={{
 									title: "Self-hosted Restrictions",
 									description:
-										"Deployment and authentication restrictions are part of Serverix Enterprise. Add a valid license to configure them.",
+										"Deployment and authentication restrictions are part of Servrix Enterprise. Add a valid license to configure them.",
 									ctaLabel: "Go to License",
 								}}
 							>

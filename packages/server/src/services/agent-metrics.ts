@@ -127,7 +127,7 @@ const findAgentSource = async (token: string): Promise<AgentSource | null> => {
 			return {
 				serverId: null,
 				organizationId: owner?.organizationId ?? null,
-				name: "Dokploy",
+				name: "Servrix",
 				config,
 			};
 		}

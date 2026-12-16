@@ -23,7 +23,7 @@ export type TemplateProps = {
 
 export const OnboardingReturnEmail = ({
 	userName = "User",
-	returnUrl = "https://app.serverix.cloud/dashboard/home",
+	returnUrl = "https://app.servrix.cloud/dashboard/home",
 	providers = [
 		{
 			name: "Hostinger",
@@ -50,10 +50,10 @@ export const OnboardingReturnEmail = ({
 					<Container className="my-[40px] mx-auto max-w-[520px]">
 						<Section className="bg-[#09090b] rounded-t-xl px-[40px] py-[32px] text-center">
 							<Img
-								src="https://raw.githubusercontent.com/Dokploy/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
+								src="https://raw.githubusercontent.com/Servrix/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
 								width="190"
 								height="120"
-								alt="Serverix"
+								alt="Servrix"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -63,9 +63,9 @@ export const OnboardingReturnEmail = ({
 								Connect your server to start deploying
 							</Heading>
 							<Text className="text-[#71717a] text-[14px] leading-[22px] m-0 mb-[24px]">
-								Hello {userName}, you created a Dokploy account but haven't
+								Hello {userName}, you created a Servrix account but haven't
 								connected a server yet. When you're ready, connecting one takes
-								about 2 minutes: run one command on the server, and Dokploy does
+								about 2 minutes: run one command on the server, and Servrix does
 								the rest.
 							</Text>
 
@@ -84,7 +84,7 @@ export const OnboardingReturnEmail = ({
 								</Text>
 								<Text className="text-[#71717a] text-[13px] leading-[20px] m-0 mb-[8px]">
 									Any VPS with Ubuntu or Debian, 2 GB of RAM or more and 30 GB
-									of disk works. These four work well with Dokploy:
+									of disk works. These four work well with Servrix:
 								</Text>
 								{providers.map((provider) => (
 									<Text
@@ -110,7 +110,7 @@ export const OnboardingReturnEmail = ({
 							<Hr className="border-[#e4e4e7] my-[24px]" />
 
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
-								You're receiving this because you created a Serverix Cloud
+								You're receiving this because you created a Servrix Cloud
 								account and haven't connected a server yet.
 							</Text>
 						</Section>
@@ -119,14 +119,14 @@ export const OnboardingReturnEmail = ({
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
 								This is an automated email from{" "}
 								<Link
-									href="https://serverix.cloud"
+									href="https://servrix.cloud"
 									className="text-[#71717a] underline"
 								>
-									Serverix Cloud
+									Servrix Cloud
 								</Link>
 								. Need help? Join our{" "}
 								<Link
-									href="https://serverix.cloud/support"
+									href="https://servrix.cloud/support"
 									className="text-[#71717a] underline"
 								>
 									Discord

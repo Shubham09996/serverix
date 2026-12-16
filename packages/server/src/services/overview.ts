@@ -336,7 +336,7 @@ function pickVolumeBackupOwner(volumeBackup: {
 	return found ? ownerFrom(...found) : null;
 }
 
-// Ownerless backups (e.g. the Dokploy host's own database) are visible to everyone.
+// Ownerless backups (e.g. the Servrix host's own database) are visible to everyone.
 function ownerAccessCondition(
 	ownerColumns: AnyPgColumn[],
 	accessedServices: string[] | null,
@@ -544,7 +544,7 @@ export const getAllBackupsForOrganization = async (
 				databaseType: deployment.backup.databaseType,
 				serviceType: null,
 				backupType: deployment.backup.backupType,
-				serviceName: owner?.name ?? "Dokploy Server",
+				serviceName: owner?.name ?? "Servrix Server",
 				serviceOwnerId: owner?.id ?? null,
 				serviceOwnerType: owner?.type ?? "web-server",
 				serverId: owner?.serverId ?? null,

@@ -358,7 +358,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 										</FormControl>
 										<FormDescription>
 											Create a token scoped to Zone → DNS → Edit for the zones
-											you want Serverix to manage. Avoid the Global API Key.
+											you want Servrix to manage. Avoid the Global API Key.
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -430,7 +430,7 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 											</FormControl>
 											<FormDescription>
 												Create API keys at porkbun.com/account/api and make sure
-												API access is enabled for the domains you want Serverix
+												API access is enabled for the domains you want Servrix
 												to manage.
 											</FormDescription>
 											<FormMessage />
@@ -559,11 +559,11 @@ export const HandleDnsProvider = ({ dnsProviderId }: Props) => {
 												<Input placeholder="example.com" {...field} />
 											</FormControl>
 											<FormDescription>
-												Restrict this provider to a single DNS zone: Serverix
+												Restrict this provider to a single DNS zone: Servrix
 												will only list and change records in it. Leave empty to
 												use every zone the credentials can access. When set, the{" "}
 												<code>GET /domain/zone</code> right is not needed. This
-												is enforced by Serverix only, so also limit the OVH token
+												is enforced by Servrix only, so also limit the OVH token
 												to that zone if you need a hard guarantee.
 											</FormDescription>
 											<FormMessage />

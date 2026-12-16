@@ -231,7 +231,7 @@ export const getBindVolumeDevice = (metadata: VolumeMetadata = {}) => {
 // through the volume: Docker does not create that directory (mounting the volume
 // would fail on a fresh target), and the volume may be read-only (o=bind,ro). The
 // host is reached through the target's own daemon because a local target runs this
-// inside the Dokploy container.
+// inside the Servrix container.
 const extractIntoBindDeviceCommand = (device: string) =>
 	quote([
 		"docker",
@@ -563,8 +563,8 @@ export const transferService = async (
 		}
 	}
 
-	const sourceName = service.server?.name ?? "Dokploy Server";
-	const targetName = targetServer?.name ?? "Dokploy Server";
+	const sourceName = service.server?.name ?? "Servrix Server";
+	const targetName = targetServer?.name ?? "Servrix Server";
 	const originalNetworkIds =
 		"networkIds" in service ? service.networkIds : undefined;
 	let switched = false;

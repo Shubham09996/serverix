@@ -119,7 +119,7 @@ export const ShowBackupFiles = ({ backupId }: Props) => {
 															<Lock className="mr-1.5 inline size-3.5 align-[-2px] text-muted-foreground" />
 														</TooltipTrigger>
 														<TooltipContent>
-															Encrypted. Restoring it from Serverix decrypts it.
+															Encrypted. Restoring it from Servrix decrypts it.
 														</TooltipContent>
 													</Tooltip>
 												</TooltipProvider>

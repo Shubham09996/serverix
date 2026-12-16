@@ -223,7 +223,7 @@ const settleSandboxesWithDocker = async <T extends Sandbox>(
 		live = new Set(containers.map((container) => container.Id));
 	} catch (error) {
 		console.warn(
-			`[Sandbox] Could not read container status on ${serverId ?? "the Dokploy server"}:`,
+			`[Sandbox] Could not read container status on ${serverId ?? "the Servrix server"}:`,
 			error instanceof Error ? error.message : error,
 		);
 		return rows;

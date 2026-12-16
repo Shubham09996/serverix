@@ -41,7 +41,7 @@ export const CADVISOR_IMAGE = "ghcr.io/google/cadvisor:v0.60.6";
 export const CADVISOR_SERVICE_NAME = "dokploy-cadvisor";
 export const CADVISOR_PORT = 4510;
 export const METRICS_SCRAPE_INTERVAL_SECS = 30;
-export const LOCAL_SERVER_NAME = "Dokploy Server (local)";
+export const LOCAL_SERVER_NAME = "Servrix Server (local)";
 
 const DOKPLOY_LABELS = [
 	"dokploy.organization.id",
@@ -375,7 +375,7 @@ const syncVectorConfig = async (
 		}
 		if (isHostPathMismatch(sanitizedDetail)) {
 			throw new Error(
-				`Docker cannot see the Vector config Dokploy wrote to ${VECTOR_PATH}. That directory must be the same one on the Docker host; if Dokploy runs in a container, its /etc/dokploy has to be bind-mounted from /etc/dokploy on the host. Details: ${sanitizedDetail}`,
+				`Docker cannot see the Vector config Servrix wrote to ${VECTOR_PATH}. That directory must be the same one on the Docker host; if Servrix runs in a container, its /etc/dokploy has to be bind-mounted from /etc/dokploy on the host. Details: ${sanitizedDetail}`,
 			);
 		}
 		throw new Error(
@@ -592,7 +592,7 @@ export const removeCadvisorService = async (serverId?: string) => {
 
 const vectorTargetLocks = new Map<string, Promise<unknown>>();
 
-// In-process only: Dokploy runs a single dashboard process per host.
+// In-process only: Servrix runs a single dashboard process per host.
 export const withVectorTargetLock = async <T>(
 	serverId: string | undefined,
 	fn: () => Promise<T>,

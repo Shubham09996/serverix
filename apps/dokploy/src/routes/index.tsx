@@ -127,7 +127,7 @@ function Home() {
 			normalized.includes("account not linked")
 				? "This account already exists but isn't linked to that sign-in provider yet. Contact your administrator to link it."
 				: normalized.includes("account deactivated")
-					? "Your account was deactivated after 6 months without an active plan. Contact your Serverix administrator to reactivate it."
+					? "Your account was deactivated after 6 months without an active plan. Contact your Servrix administrator to reactivate it."
 					: normalized.includes("access denied")
 						? "Access was denied by the identity provider."
 						: "We couldn't complete sign-in. Please try again or contact your administrator.",
@@ -561,7 +561,7 @@ function Home() {
 							</button>
 						) : !hasCustomPasswordReset ? (
 							<span className="text-muted-foreground">
-								Contact your Serverix administrator to reset password
+								Contact your Servrix administrator to reset password
 							</span>
 						) : null}
 					</div>

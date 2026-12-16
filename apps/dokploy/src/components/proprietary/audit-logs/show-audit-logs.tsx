@@ -96,7 +96,7 @@ export function ShowAuditLogs() {
 					lockedProps={{
 						title: "Audit Logs",
 						description:
-							"Get full visibility into every action performed across your organization. Audit logs are available as part of Serverix Enterprise.",
+							"Get full visibility into every action performed across your organization. Audit logs are available as part of Servrix Enterprise.",
 						ctaLabel: "Manage License",
 					}}
 				>

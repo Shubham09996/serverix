@@ -505,9 +505,9 @@ export const HandleBackup = ({
 							{databaseType === "web-server" &&
 								selectedDestination?.encryptionEnabled && (
 									<AlertBlock type="info">
-										The encryption key is stored in the Serverix database, which
+										The encryption key is stored in the Servrix database, which
 										is inside this backup. To restore it on a new installation,
-										create a destination with the key you saved outside Serverix.
+										create a destination with the key you saved outside Servrix.
 									</AlertBlock>
 								)}
 							{backupType === "compose" && (
@@ -627,7 +627,7 @@ export const HandleBackup = ({
 														databaseType === "web-server" ||
 														databaseType === "libsql"
 													}
-													placeholder={"dokploy"}
+													placeholder={"servrix"}
 													{...field}
 												/>
 											</FormControl>
@@ -647,7 +647,7 @@ export const HandleBackup = ({
 										<FormItem>
 											<FormLabel>Prefix Destination</FormLabel>
 											<FormControl>
-												<Input placeholder={"dokploy/"} {...field} />
+												<Input placeholder={"servrix/"} {...field} />
 											</FormControl>
 											<FormDescription>
 												Path in your bucket where backups are stored. Each

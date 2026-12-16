@@ -77,7 +77,7 @@ export const ToggleDockerCleanup = ({ serverId }: Props) => {
 						<p>
 							For custom cleanup strategies, use{" "}
 							<a
-								href="https://serverix.cloud/docs"
+								href="https://servrix.cloud/docs"
 								target="_blank"
 								rel="noopener noreferrer"
 								className="underline text-primary"

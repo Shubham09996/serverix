@@ -245,8 +245,8 @@ export const ConnectScreen = ({ onBack, onConnected }: Props) => {
 			<div className="flex flex-col gap-6">
 				<BackLink onClick={onBack} />
 				<ScreenHeading eyebrow="Connect" title="Connect your server.">
-					One command: paste it on your server and Serverix finds it by itself.
-					Serverix checks the server first and installs Docker for you.
+					One command: paste it on your server and Servrix finds it by itself.
+					Servrix checks the server first and installs Docker for you.
 				</ScreenHeading>
 			</div>
 
@@ -305,8 +305,8 @@ export const ConnectScreen = ({ onBack, onConnected }: Props) => {
 						</div>
 					) : (
 						<span className="text-sm text-muted-foreground">
-							It adds Dokploy's public SSH key and tells Dokploy where the
-							server is. Dokploy then installs Docker for you and shows the
+							It adds Servrix's public SSH key and tells Servrix where the
+							server is. Servrix then installs Docker for you and shows the
 							progress here. It works once and expires in 1 hour.
 						</span>
 					)}

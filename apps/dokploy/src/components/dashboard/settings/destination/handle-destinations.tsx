@@ -377,7 +377,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 										<FormLabel>Bucket</FormLabel>
 									</div>
 									<FormControl>
-										<Input placeholder={"dokploy-bucket"} {...field} />
+										<Input placeholder={"servrix-bucket"} {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>
@@ -525,7 +525,7 @@ export const HandleDestinations = ({ destinationId }: Props) => {
 									)}
 								/>
 								<AlertBlock type="warning">
-									Store this key outside Serverix. Without it, encrypted backups
+									Store this key outside Servrix. Without it, encrypted backups
 									cannot be restored.
 								</AlertBlock>
 								{encryptionEnabled && (

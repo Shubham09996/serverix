@@ -174,7 +174,7 @@ export const removeUserById = async (userId: string) => {
 
 export const getDokployUrl = async () => {
 	if (IS_CLOUD) {
-		return "https://app.dokploy.com";
+		return "https://app.servrix.cloud";
 	}
 	const settings = await getWebServerSettings();
 

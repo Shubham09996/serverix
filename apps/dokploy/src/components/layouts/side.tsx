@@ -1235,7 +1235,7 @@ export default function Page({ children }: Props) {
 									{whitelabeling?.footerText ? (
 										<div>{whitelabeling.footerText}</div>
 									) : (
-										<div>Serverix PaaS</div>
+										<div>Servrix PaaS</div>
 									)}
 									{dokployVersion && <div>Version {dokployVersion}</div>}
 								</div>

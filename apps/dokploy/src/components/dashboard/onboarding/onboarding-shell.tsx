@@ -41,7 +41,7 @@ export const OnboardingShell = ({
 					<div className="flex items-center gap-2.5 text-zinc-50 [&_path]:!fill-white [&_path]:!stroke-white">
 						<Logo className="size-7" />
 						<span className="text-lg font-semibold tracking-tight">
-							Dokploy
+							Servrix
 						</span>
 					</div>
 					{onSkip && (
@@ -127,7 +127,7 @@ export const OnboardingShell = ({
 					)}
 					<div className="flex items-center gap-3 text-zinc-500">
 						<a
-							href="https://serverix.cloud"
+							href="https://servrix.cloud"
 							target="_blank"
 							className="hover:text-zinc-200 transition-colors"
 							rel="noopener"
@@ -135,7 +135,7 @@ export const OnboardingShell = ({
 							<GithubIcon />
 						</a>
 						<a
-							href="https://x.com/getdokploy"
+							href="https://servrix.cloud"
 							target="_blank"
 							className="hover:text-zinc-200 transition-colors"
 							rel="noopener"

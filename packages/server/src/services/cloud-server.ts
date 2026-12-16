@@ -469,7 +469,7 @@ export const provisionCloudServer = async (params: {
 	const serverRecord = await createServer(
 		{
 			name: `Cloud • ${hostname}`,
-			description: "Cloud server provisioned by Dokploy Cloud",
+			description: "Cloud server provisioned by Servrix Cloud",
 			ipAddress,
 			port: 22,
 			username: "root",

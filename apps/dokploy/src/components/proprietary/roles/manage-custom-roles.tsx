@@ -690,7 +690,7 @@ export const ManageCustomRoles = () => {
 						lockedProps={{
 							title: "Custom Roles",
 							description:
-								"Custom roles with fine-grained permissions are part of Serverix Enterprise. Add a valid license to create and assign custom roles.",
+								"Custom roles with fine-grained permissions are part of Servrix Enterprise. Add a valid license to create and assign custom roles.",
 							ctaLabel: "Go to License",
 						}}
 					>

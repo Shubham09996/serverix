@@ -37,7 +37,7 @@ export const ServerFilter = ({ children }: Props) => {
 	const selectedServer = servers?.find(
 		(server) => server.serverId === queryServerId,
 	);
-	// Cloud has no local Serverix server, so fall back to the first remote server
+	// Cloud has no local Servrix server, so fall back to the first remote server
 	const serverId = selectedServer
 		? selectedServer.serverId
 		: isCloud
@@ -122,7 +122,7 @@ export const ServerFilter = ({ children }: Props) => {
 								{!isCloud && (
 									<SelectItem value={DOKPLOY_SERVER}>
 										<div className="flex items-center gap-2">
-											<span>Serverix Server</span>
+											<span>Servrix Server</span>
 											<Badge
 												variant="secondary"
 												className="text-[10px] px-1.5 py-0"

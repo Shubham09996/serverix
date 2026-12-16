@@ -29,7 +29,7 @@ export const canAccessDockerOverWss = async (
 
 	const ctx = buildCtx(user, session.activeOrganizationId);
 
-	// When the container belongs to a specific Dokploy service (opened from a
+	// When the container belongs to a specific Servrix service (opened from a
 	// service page, so serviceId is present), access to that service is the
 	// authoritative gate — matching the service tRPC endpoints (e.g.
 	// application.readLogs, which check service access only). A member granted

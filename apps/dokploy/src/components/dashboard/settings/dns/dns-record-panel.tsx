@@ -145,7 +145,7 @@ export const DnsRecordPanel = ({
 
 	const panelIp = panelPublicIp || panelStoredIp;
 	const ipSuggestions = [
-		...(panelIp ? [{ ip: panelIp, label: "This Serverix server" }] : []),
+		...(panelIp ? [{ ip: panelIp, label: "This Servrix server" }] : []),
 		...(servers ?? []).map((server) => ({
 			ip: server.ipAddress,
 			label: server.name,

@@ -1,6 +1,6 @@
 import posthog from "posthog-js";
 
-// posthog-js is only initialised on Serverix Cloud, so this is a no-op elsewhere.
+// posthog-js is only initialised on Servrix Cloud, so this is a no-op elsewhere.
 export const trackOnboarding = (
 	event: string,
 	properties?: Record<string, string>,

@@ -10,7 +10,7 @@ interface Props {
 export function ErrorPage({ statusCode }: Props) {
 	const displayStatusCode = statusCode || 500;
 	const { config: whitelabeling } = useWhitelabelingPublic();
-	const appName = whitelabeling?.appName || "Serverix";
+	const appName = whitelabeling?.appName || "Servrix";
 	const logoUrl = whitelabeling?.logoUrl || undefined;
 	const logoLightUrl = whitelabeling?.logoLightUrl || undefined;
 	const errorTitle = whitelabeling?.errorPageTitle;
@@ -77,7 +77,7 @@ export function ErrorPage({ statusCode }: Props) {
 						<p className="text-sm text-gray-500">
 							{whitelabeling?.footerText
 								? whitelabeling.footerText
-								: "Serverix PaaS"}
+								: "Servrix PaaS"}
 						</p>
 					</div>
 				</footer>

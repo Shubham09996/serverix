@@ -19,7 +19,7 @@ function getServiceInfo(d: any) {
 	const app = d.application;
 	const comp = d.compose;
 	const serverName: string =
-		d.server?.name ?? app?.server?.name ?? comp?.server?.name ?? "Serverix";
+		d.server?.name ?? app?.server?.name ?? comp?.server?.name ?? "Servrix";
 	if (app?.environment?.project && app.environment) {
 		return {
 			name: app.name as string,

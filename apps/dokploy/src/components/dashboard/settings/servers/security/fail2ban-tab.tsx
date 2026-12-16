@@ -145,7 +145,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 					</Badge>
 				</div>
 				{data.installed && !data.managedByDokploy && (
-					<Badge variant="yellow">Not configured by Serverix</Badge>
+					<Badge variant="yellow">Not configured by Servrix</Badge>
 				)}
 				{data.installed && (
 					<div className="ml-auto flex items-center gap-2">
@@ -291,7 +291,7 @@ export const Fail2banTab = ({ serverId, canEdit }: Props) => {
 										{(data.panelIps ?? []).length > 0 && (
 											<>
 												{" "}
-												The Dokploy panel ({(data.panelIps ?? []).join(", ")})
+												The Servrix panel ({(data.panelIps ?? []).join(", ")})
 												is always whitelisted.
 											</>
 										)}

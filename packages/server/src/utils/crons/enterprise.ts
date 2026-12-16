@@ -4,7 +4,7 @@ import { scheduleJob } from "node-schedule";
 import { db } from "../../db/index";
 import { user as userSchema } from "../../db/schema/user";
 
-export const LICENSE_KEY_URL = process.env.SERVERIX_LICENSE_URL || "";
+export const LICENSE_KEY_URL = process.env.SERVRIX_LICENSE_URL || "";
 
 export const initEnterpriseBackupCronJobs = async () => {
 	if (!LICENSE_KEY_URL) return;

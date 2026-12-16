@@ -460,7 +460,7 @@ export const SSOSettings = () => {
 									</p>
 									{!baseURL && (
 										<p className="text-xs text-muted-foreground">
-											Replace {"{baseURL}"} with your Serverix URL (e.g. https://
+											Replace {"{baseURL}"} with your Servrix URL (e.g. https://
 											your-domain.com).
 										</p>
 									)}

@@ -86,7 +86,7 @@ const formSchema = z
 type FormSchema = z.infer<typeof formSchema>;
 
 const DEFAULT_CSS_TEMPLATE = `/* ============================================
-   Dokploy Default Theme - CSS Variables
+   Servrix Default Theme - CSS Variables
    Modify these values to customize your instance.
 
    Theme colors use the oklch() color format
@@ -346,10 +346,10 @@ export function WhitelabelingSettings() {
 									<FormItem>
 										<FormLabel>Application Name</FormLabel>
 										<FormControl>
-											<Input placeholder="Serverix" {...field} />
+											<Input placeholder="Servrix" {...field} />
 										</FormControl>
 										<FormDescription>
-											Replaces "Serverix" across the entire interface.
+											Replaces "Servrix" across the entire interface.
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -370,7 +370,7 @@ export function WhitelabelingSettings() {
 										</FormControl>
 										<FormDescription>
 											Tagline shown on the login/onboarding pages. Defaults to
-											the standard Dokploy description if empty.
+											the standard Servrix description if empty.
 										</FormDescription>
 										<FormMessage />
 									</FormItem>
@@ -735,7 +735,7 @@ export function WhitelabelingSettings() {
 							<CardDescription>
 								Customize the password reset flow on the login page. When a
 								support email is set, the "Lost your password?" link shows your
-								guide and a "Get Support" button instead of the default Dokploy
+								guide and a "Get Support" button instead of the default Servrix
 								reset guide.
 							</CardDescription>
 						</CardHeader>

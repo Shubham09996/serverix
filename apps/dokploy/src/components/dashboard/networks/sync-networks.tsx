@@ -138,7 +138,7 @@ export const SyncNetworks = ({ serverId }: Props) => {
 						Sync networks
 					</DialogTitle>
 					<DialogDescription>
-						Import networks that exist in Docker but not in Serverix, and clean
+						Import networks that exist in Docker but not in Servrix, and clean
 						up records whose network no longer exists.
 					</DialogDescription>
 				</DialogHeader>
@@ -201,7 +201,7 @@ export const SyncNetworks = ({ serverId }: Props) => {
 									</span>
 									<span className="text-xs text-muted-foreground">
 										These networks were deleted and recreated in Docker under
-										the same name — attributes in Serverix are outdated.
+										the same name — attributes in Servrix are outdated.
 									</span>
 									{data.changed.map((changed) => (
 										<div
@@ -239,7 +239,7 @@ export const SyncNetworks = ({ serverId }: Props) => {
 										Missing in Docker ({data.missing.length})
 									</span>
 									<span className="text-xs text-muted-foreground">
-										These records exist in Serverix but their network is gone
+										These records exist in Servrix but their network is gone
 										from Docker.
 									</span>
 									{data.missing.map((stale) => (

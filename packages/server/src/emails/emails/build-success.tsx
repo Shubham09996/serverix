@@ -27,7 +27,7 @@ export const BuildSuccessEmail = ({
 	projectName = "dokploy",
 	applicationName = "frontend",
 	applicationType = "application",
-	buildLink = "https://serverix.cloud/projects/dokploy-test/applications/dokploy-test",
+	buildLink = "https://servrix.cloud/projects/dokploy-test/applications/dokploy-test",
 	date = "2023-05-01T00:00:00.000Z",
 	environmentName = "production",
 }: TemplateProps) => {
@@ -42,11 +42,11 @@ export const BuildSuccessEmail = ({
 						<Section className="mt-[32px]">
 							<Img
 								src={
-									"https://raw.githubusercontent.com/Dokploy/dokploy/refs/heads/canary/apps/dokploy/logo.png"
+									"https://raw.githubusercontent.com/Servrix/dokploy/refs/heads/canary/apps/dokploy/logo.png"
 								}
 								width="100"
 								height="50"
-								alt="Serverix"
+								alt="Servrix"
 								className="my-0 mx-auto"
 							/>
 						</Section>

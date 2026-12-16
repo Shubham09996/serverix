@@ -8,7 +8,7 @@ import { getCookie, getQueryParam, redirect } from "../../../http";
 import { findGitea, type Gitea, redirectWithError } from "./helper";
 
 const fetchAccessToken = async (gitea: Gitea, code: string) => {
-	// Use internal URL for token exchange when Gitea is on same instance as Dokploy
+	// Use internal URL for token exchange when Gitea is on same instance as Servrix
 	const baseUrl = gitea.giteaInternalUrl || gitea.giteaUrl;
 	const response = await fetch(`${baseUrl}/login/oauth/access_token`, {
 		method: "POST",

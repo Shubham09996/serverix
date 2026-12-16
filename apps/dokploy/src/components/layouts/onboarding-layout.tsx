@@ -10,7 +10,7 @@ interface Props {
 }
 export const OnboardingLayout = ({ children, leftPanel }: Props) => {
 	const { config: whitelabeling } = useWhitelabelingPublic();
-	const appName = whitelabeling?.appName || "Serverix";
+	const appName = whitelabeling?.appName || "Servrix";
 	const appDescription =
 		whitelabeling?.appDescription ||
 		"\u201CDeploy, scale, and manage your apps, databases, and workspaces on your own infrastructure.\u201D";
@@ -49,7 +49,7 @@ export const OnboardingLayout = ({ children, leftPanel }: Props) => {
 					{children}
 				</div>
 				<div className="mx-auto flex w-full max-w-lg items-center justify-center gap-1 pb-6 text-xs text-muted-foreground sm:justify-end">
-					<span>{whitelabeling?.footerText || "Powered by Serverix Cloud"}</span>
+					<span>{whitelabeling?.footerText || "Powered by Servrix Cloud"}</span>
 				</div>
 			</div>
 		</div>

@@ -710,7 +710,7 @@ function EnvironmentPage() {
 		return Array.from(servers.values());
 	}, [applications]);
 
-	// Check if there are services without a server (Serverix server)
+	// Check if there are services without a server (Servrix server)
 	const hasServicesWithoutServer = useMemo(() => {
 		if (!applications) return false;
 		return applications.some((service) => !service.serverId);
@@ -1315,7 +1315,7 @@ function EnvironmentPage() {
 														<SelectItem value="dokploy-server">
 															<div className="flex items-center gap-2">
 																<ServerIcon className="size-4" />
-																<span>Serverix server</span>
+																<span>Servrix server</span>
 															</div>
 														</SelectItem>
 													)}

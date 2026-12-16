@@ -32,7 +32,7 @@ export default async function handler(
 					res,
 					200,
 					buildConnectErrorScript(
-						"This command was already used. Generate a new one in Dokploy.",
+						"This command was already used. Generate a new one in Servrix.",
 					),
 				);
 				return;
@@ -43,8 +43,8 @@ export default async function handler(
 					200,
 					buildConnectErrorScript(
 						resolved.status === "expired"
-							? "This command expired. Generate a new one in Dokploy."
-							: "This command is not valid. Generate a new one in Dokploy.",
+							? "This command expired. Generate a new one in Servrix."
+							: "This command is not valid. Generate a new one in Servrix.",
 					),
 				);
 				return;
@@ -67,7 +67,7 @@ export default async function handler(
 				res,
 				200,
 				buildConnectErrorScript(
-					"Dokploy could not prepare this command. Try again in a moment.",
+					"Servrix could not prepare this command. Try again in a moment.",
 				),
 			);
 		}
@@ -84,7 +84,7 @@ export default async function handler(
 			sendText(res, result.status, result.message);
 		} catch (error) {
 			console.error("Error registering connected server:", error);
-			sendText(res, 500, "Dokploy could not register this server.");
+			sendText(res, 500, "Servrix could not register this server.");
 		}
 		return;
 	}

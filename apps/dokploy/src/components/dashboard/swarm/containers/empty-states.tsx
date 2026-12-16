@@ -17,12 +17,12 @@ export const DocLinks = () => (
 		</p>
 		<div className="flex flex-wrap gap-x-4 gap-y-1">
 			<a
-				href="https://serverix.cloud/docs"
+				href="https://servrix.cloud/docs"
 				target="_blank"
 				rel="noopener noreferrer"
 				className="text-xs text-primary underline underline-offset-4 inline-flex items-center gap-1"
 			>
-				Dokploy Documentation
+				Servrix Documentation
 				<ExternalLink className="h-3 w-3" />
 			</a>
 			<a
@@ -171,7 +171,7 @@ export const NoServices = ({ nodeCount, onRefresh }: NoServicesProps) => (
 			<p>To see containers in this view, make sure your applications are:</p>
 			<ol className="list-decimal list-inside space-y-2 ml-1">
 				<li>
-					<strong>Deployed as Swarm services</strong> &mdash; Applications in Serverix deploy to Swarm by default. Docker Compose projects need to
+					<strong>Deployed as Swarm services</strong> &mdash; Applications in Servrix deploy to Swarm by default. Docker Compose projects need to
 					use{" "}
 					<code className="bg-muted px-1.5 py-0.5 rounded text-xs">Stack</code>{" "}
 					type (not{" "}

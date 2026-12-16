@@ -326,7 +326,7 @@ export const PlanScreen = () => {
 					className="p-6"
 				>
 					<div className="flex flex-wrap items-center gap-2">
-						<span className="text-lg font-semibold">Serverix Cloud</span>
+						<span className="text-lg font-semibold">Servrix Cloud</span>
 						<span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">
 							Recommended
 						</span>
@@ -348,7 +348,7 @@ export const PlanScreen = () => {
 					onSelect={() => setChoice("connect")}
 					className="p-6"
 				>
-					<span className="text-lg font-semibold">Dokploy Connect</span>
+					<span className="text-lg font-semibold">Servrix Connect</span>
 					<span className="text-sm text-muted-foreground">
 						Bring your own server, from any provider.
 					</span>
@@ -592,7 +592,7 @@ export const PlanScreen = () => {
 				</div>
 				<Button variant="outline" asChild>
 					<a
-						href="https://serverix.cloud/contact"
+						href="https://servrix.cloud/contact"
 						target="_blank"
 						rel="noreferrer"
 					>
@@ -604,7 +604,7 @@ export const PlanScreen = () => {
 			<p className="-mt-4 text-sm text-muted-foreground">
 				Agency or certified partner?{" "}
 				<a
-					href="https://serverix.cloud/contact"
+					href="https://servrix.cloud/contact"
 					target="_blank"
 					rel="noreferrer"
 					className="font-medium text-foreground underline underline-offset-4"

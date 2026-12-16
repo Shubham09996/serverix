@@ -183,7 +183,7 @@ export const SetupServer = ({
 											Automatic process
 										</span>
 										<a
-											href="https://serverix.cloud/docs"
+											href="https://servrix.cloud/docs"
 											target="_blank"
 											className="text-primary flex flex-row gap-2"
 											rel="noopener"

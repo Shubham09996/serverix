@@ -24,7 +24,7 @@ chmod 700 $HOME/.ssh && \\
 touch $HOME/.ssh/authorized_keys && \\
 chmod 600 $HOME/.ssh/authorized_keys && \\
 cat /etc/dokploy/ssh/auto_generated-dokploy-local.pub >> $HOME/.ssh/authorized_keys && \\
-echo "✓ Dokploy SSH key added successfully. Reopen the terminal in Dokploy to reconnect."
+echo "✓ Servrix SSH key added successfully. Reopen the terminal in Servrix to reconnect."
 # ----------------------------------------`;
 
 const COMMAND_TO_GRANT_PERMISSION_ACCESS = `
@@ -100,7 +100,7 @@ export const setupTerminalWebSocketServer = (
 		const { user, session } = await validateRequest(req);
 		auditWssConnection(ws, req, { user, session });
 		if (!(await hasPlanOverWss(user, session))) {
-			ws.close(4003, "Subscribe to a plan to use Dokploy");
+			ws.close(4003, "Subscribe to a plan to use Servrix");
 			return;
 		}
 		if (isSignInBlockedOverWss(session)) {

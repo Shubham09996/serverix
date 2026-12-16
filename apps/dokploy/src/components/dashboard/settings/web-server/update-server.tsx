@@ -154,7 +154,7 @@ export const UpdateServer = ({
 				{!hasCheckedUpdate && (
 					<div className="mb-8">
 						<p className="text text-muted-foreground">
-							Check for new releases and update Dokploy.
+							Check for new releases and update Servrix.
 							<br />
 							<br />
 							We recommend checking for updates regularly to ensure you have the
@@ -246,7 +246,7 @@ export const UpdateServer = ({
 							<div className="text-[#5B9DFF]">
 								We recommend reviewing the{" "}
 								<a
-									href="https://serverix.cloud"
+									href="https://servrix.cloud"
 									target="_blank"
 									className="text-white underline hover:text-zinc-200"
 									rel="noopener"

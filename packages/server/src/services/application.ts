@@ -413,7 +413,7 @@ export const deployPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Dokploy Preview Deployment\n\n${buildingComment}`,
+			body: `### Servrix Preview Deployment\n\n${buildingComment}`,
 		});
 		application.appName = previewDeployment.appName;
 		application.env = `${application.previewEnv}\nDOKPLOY_DEPLOY_URL=${previewDeployment?.domain?.host}`;
@@ -452,7 +452,7 @@ export const deployPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Dokploy Preview Deployment\n\n${successComment}`,
+			body: `### Servrix Preview Deployment\n\n${successComment}`,
 		}).catch((commentError) =>
 			console.error("Failed to update preview comment:", commentError),
 		);
@@ -464,7 +464,7 @@ export const deployPreviewApplication = async ({
 		const comment = getIssueComment(application.name, "error", previewDomain);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Dokploy Preview Deployment\n\n${comment}`,
+			body: `### Servrix Preview Deployment\n\n${comment}`,
 		}).catch((commentError) =>
 			console.error("Failed to update preview comment:", commentError),
 		);
@@ -538,7 +538,7 @@ export const rebuildPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Dokploy Preview Deployment\n\n${buildingComment}`,
+			body: `### Servrix Preview Deployment\n\n${buildingComment}`,
 		});
 
 		// Set application properties for preview deployment
@@ -572,7 +572,7 @@ export const rebuildPreviewApplication = async ({
 		);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Dokploy Preview Deployment\n\n${successComment}`,
+			body: `### Servrix Preview Deployment\n\n${successComment}`,
 		}).catch((commentError) =>
 			console.error("Failed to update preview comment:", commentError),
 		);
@@ -587,7 +587,7 @@ export const rebuildPreviewApplication = async ({
 		const comment = getIssueComment(application.name, "error", previewDomain);
 		await updateIssueComment({
 			...issueParams,
-			body: `### Dokploy Preview Deployment\n\n${comment}`,
+			body: `### Servrix Preview Deployment\n\n${comment}`,
 		}).catch((commentError) =>
 			console.error("Failed to update preview comment:", commentError),
 		);

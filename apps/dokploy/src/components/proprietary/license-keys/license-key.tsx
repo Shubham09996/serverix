@@ -77,7 +77,7 @@ export function LicenseKeySettings() {
 						<p className="text-sm text-muted-foreground">
 							To unlock extra features you need an enterprise license key.{" "}
 							<a
-								href="https://serverix.cloud/contact"
+								href="https://servrix.cloud/contact"
 								target="_blank"
 								rel="noreferrer"
 								className="underline underline-offset-4"

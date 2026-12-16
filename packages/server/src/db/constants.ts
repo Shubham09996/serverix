@@ -38,5 +38,5 @@ if (DATABASE_URL) {
 	}
 	const host =
 		process.env.NODE_ENV === "production" ? POSTGRES_HOST : "localhost";
-	dbUrl = `postgres://${POSTGRES_USER}:serverix_dev_password@${host}:${POSTGRES_PORT}/${POSTGRES_DB}`;
+	dbUrl = `postgres://${POSTGRES_USER}:servrix_dev_password@${host}:${POSTGRES_PORT}/${POSTGRES_DB}`;
 }

@@ -25,7 +25,7 @@ export const DokployBackupEmail = ({
 	date = "2023-05-01T00:00:00.000Z",
 	backupSize,
 }: TemplateProps) => {
-	const previewText = `Serverix instance backup was ${type === "success" ? "successful ✅" : "failed ❌"}`;
+	const previewText = `Servrix instance backup was ${type === "success" ? "successful ✅" : "failed ❌"}`;
 
 	return (
 		<Html>
@@ -37,22 +37,22 @@ export const DokployBackupEmail = ({
 						<Section className="mt-[32px]">
 							<Img
 								src={
-									"https://raw.githubusercontent.com/Dokploy/dokploy/refs/heads/canary/apps/dokploy/logo.png"
+									"https://raw.githubusercontent.com/Servrix/dokploy/refs/heads/canary/apps/dokploy/logo.png"
 								}
 								width="100"
 								height="50"
-								alt="Serverix"
+								alt="Servrix"
 								className="my-0 mx-auto"
 							/>
 						</Section>
 						<Heading className="text-black text-[24px] font-normal text-center p-0 my-[30px] mx-0">
-							Dokploy Instance Backup
+							Servrix Instance Backup
 						</Heading>
 						<Text className="text-black text-[14px] leading-[24px]">
 							Hello,
 						</Text>
 						<Text className="text-black text-[14px] leading-[24px]">
-							Your Serverix instance backup was{" "}
+							Your Servrix instance backup was{" "}
 							{type === "success"
 								? "successful ✅"
 								: "failed. Please check the error message below. ❌"}
@@ -61,7 +61,7 @@ export const DokployBackupEmail = ({
 						<Section className="flex text-black text-[14px] leading-[24px] bg-[#F4F4F5] rounded-lg p-2">
 							<Text className="!leading-3 font-bold">Details: </Text>
 							<Text className="!leading-3">
-								Backup Type: <strong>Complete Dokploy Instance</strong>
+								Backup Type: <strong>Complete Servrix Instance</strong>
 							</Text>
 							<Text className="!leading-3">
 								Content: <strong>/etc/dokploy + PostgreSQL Database</strong>
@@ -94,4 +94,4 @@ export const DokployBackupEmail = ({
 	);
 };
 
-export default DokployBackupEmail;
+export default ServrixBackupEmail;

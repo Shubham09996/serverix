@@ -60,7 +60,7 @@ export const sendOnboardingReturnEmails = async (now = new Date()) => {
 				);
 				await sendEmail({
 					email: recipient.email,
-					subject: "Your Dokploy setup is one step away",
+					subject: "Your Servrix setup is one step away",
 					text: html,
 				});
 				sent += 1;

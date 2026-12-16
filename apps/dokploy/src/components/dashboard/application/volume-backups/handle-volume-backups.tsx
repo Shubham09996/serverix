@@ -576,7 +576,7 @@ export const HandleVolumeBackups = ({
 								<FormItem>
 									<FormLabel>Backup Prefix</FormLabel>
 									<FormControl>
-										<Input placeholder="dokploy/" {...field} />
+										<Input placeholder="servrix/" {...field} />
 									</FormControl>
 									<FormDescription>
 										Path in your bucket where backups are stored. Each service

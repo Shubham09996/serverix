@@ -43,7 +43,7 @@ export const cloudServerRouter = createTRPCRouter({
 		if (!IS_CLOUD) {
 			throw new TRPCError({
 				code: "BAD_REQUEST",
-				message: "Cloud servers are only available in Dokploy Cloud",
+				message: "Cloud servers are only available in Servrix Cloud",
 			});
 		}
 		return DOKPLOY_PLANS;
@@ -53,7 +53,7 @@ export const cloudServerRouter = createTRPCRouter({
 		if (!IS_CLOUD) {
 			throw new TRPCError({
 				code: "BAD_REQUEST",
-				message: "Cloud servers are only available in Dokploy Cloud",
+				message: "Cloud servers are only available in Servrix Cloud",
 			});
 		}
 		return getDigitalOceanRegions();
@@ -102,7 +102,7 @@ export const cloudServerRouter = createTRPCRouter({
 			if (!IS_CLOUD) {
 				throw new TRPCError({
 					code: "BAD_REQUEST",
-					message: "Cloud servers are only available in Dokploy Cloud",
+					message: "Cloud servers are only available in Servrix Cloud",
 				});
 			}
 
@@ -230,7 +230,7 @@ export const cloudServerRouter = createTRPCRouter({
 			const serverRecord = await createServer(
 				{
 					name: `Cloud • ${name}`,
-					description: "Cloud server provisioned by Dokploy Cloud",
+					description: "Cloud server provisioned by Servrix Cloud",
 					ipAddress: record.ipAddress,
 					port: 22,
 					username: "root",

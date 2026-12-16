@@ -268,7 +268,7 @@ export const AddInvitation = () => {
 									<FormItem>
 										<FormLabel>Email</FormLabel>
 										<FormControl>
-											<Input placeholder={"admin@serverix.cloud"} {...field} />
+											<Input placeholder={"admin@servrix.cloud"} {...field} />
 										</FormControl>
 										<FormDescription>
 											This will be the email of the new user

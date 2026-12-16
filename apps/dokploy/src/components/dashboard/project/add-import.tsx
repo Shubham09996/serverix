@@ -254,7 +254,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 												<SelectTrigger>
 													<SelectValue
 														placeholder={
-															!isCloud ? "Serverix" : "Select a Server"
+															!isCloud ? "Servrix" : "Select a Server"
 														}
 													/>
 												</SelectTrigger>
@@ -263,7 +263,7 @@ export const AddImport = ({ environmentId, projectName }: Props) => {
 														{!isCloud && (
 															<SelectItem value="dokploy">
 																<span className="flex items-center gap-2 justify-between w-full">
-																	<span>Dokploy</span>
+																	<span>Servrix</span>
 																	<span className="text-muted-foreground text-xs self-center">
 																		Default
 																	</span>

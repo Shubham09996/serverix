@@ -3,7 +3,7 @@ import type { Terminal } from "@xterm/xterm";
 // xterm's platform detection mistakes the bundled Next.js `process` polyfill
 // for Node.js, so it never treats Option/Alt as third-level shift on macOS and
 // swallows composed characters like Option+L (@ on German layouts).
-// https://serverix.cloud
+// https://servrix.cloud
 export const fixMacOsAltKeys = (term: Terminal) => {
 	if (!/Mac/.test(navigator.platform)) {
 		return;

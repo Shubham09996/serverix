@@ -6,7 +6,7 @@ export const initializePostgres = async () => {
 	const containerName = "dokploy-postgres";
 	const pgUser = process.env.POSTGRES_USER || "serverix";
 	const pgDb = process.env.POSTGRES_DB || "serverix";
-	const pgPassword = process.env.POSTGRES_PASSWORD || "serverix_dev_password";
+	const pgPassword = process.env.POSTGRES_PASSWORD || "servrix_dev_password";
 	const settings: CreateServiceOptions = {
 		Name: containerName,
 		TaskTemplate: {

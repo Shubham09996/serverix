@@ -114,7 +114,7 @@ const STATUS_MAP: Record<
 		variant: "secondary",
 	},
 	configuring: {
-		label: "Installing Serverix",
+		label: "Installing Servrix",
 		icon: <Loader2 className="size-3 animate-spin" />,
 		variant: "secondary",
 	},
@@ -555,7 +555,7 @@ type Plan = RouterOutputs["cloudServer"]["getPlans"][number];
 function ContactLink() {
 	return (
 		<a
-			href="https://serverix.cloud/contact"
+			href="https://servrix.cloud/contact"
 			target="_blank"
 			rel="noreferrer"
 			className="underline underline-offset-4 hover:text-foreground"
@@ -652,7 +652,7 @@ function FirewallRuleRow({
 					</TooltipTrigger>
 					<TooltipContent>
 						{isAnywhere(rule.sources)
-							? "Required by Serverix to manage this server"
+							? "Required by Servrix to manage this server"
 							: "Private network: only your own servers in this region"}
 					</TooltipContent>
 				</Tooltip>
@@ -1304,7 +1304,7 @@ function CloudServerRow({
 									</Button>
 								</TooltipTrigger>
 								<TooltipContent>
-									Link this server to Serverix again
+									Link this server to Servrix again
 								</TooltipContent>
 							</Tooltip>
 						)}
@@ -1390,7 +1390,7 @@ function CloudServerRow({
 					/>
 					{s.server && (
 						<DetailItem
-							label="Serverix server"
+							label="Servrix server"
 							value={
 								<Link
 									to="/dashboard/settings/servers"
@@ -1514,7 +1514,7 @@ export const ShowCloudServers = () => {
 								<div>
 									<h3 className="font-semibold text-base">Cloud Servers</h3>
 									<p className="text-sm text-muted-foreground">
-										Servers provided by Serverix Cloud, billed separately from
+										Servers provided by Servrix Cloud, billed separately from
 										your plan
 									</p>
 									{!!creditCents && (

@@ -268,7 +268,7 @@ export const getForwardAuthServerStatus = async (organizationId: string) => {
 			: [
 					{
 						serverId: null,
-						name: "Dokploy Server (local)",
+						name: "Servrix Server (local)",
 						ipAddress: null,
 					},
 				]),

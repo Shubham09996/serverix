@@ -50,7 +50,7 @@ export default async function handler(
 	) {
 		return sendJson(res, 400, { error: "Invalid state" });
 	}
-	// Use internal URL for token exchange when GitLab is on same instance as Dokploy
+	// Use internal URL for token exchange when GitLab is on same instance as Servrix
 	const baseUrl = gitlab.gitlabInternalUrl || gitlab.gitlabUrl;
 	const gitlabUrl = new URL(baseUrl);
 

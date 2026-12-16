@@ -127,7 +127,7 @@ export const createTelemetryProvider = async (
 	return created;
 };
 
-// null is the Dokploy host.
+// null is the Servrix host.
 export type VectorTarget = string | null;
 
 const findTargetsUsingProvider = async (

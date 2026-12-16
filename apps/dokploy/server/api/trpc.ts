@@ -273,7 +273,7 @@ const planProcedure = signInRequirementProcedure.use(
 		) {
 			throw new TRPCError({
 				code: "FORBIDDEN",
-				message: "Subscribe to a plan in Settings → Billing to use Dokploy",
+				message: "Subscribe to a plan in Settings → Billing to use Servrix",
 			});
 		}
 		return next();
@@ -391,7 +391,7 @@ export const selfHostedProcedure = protectedProcedure.use(({ next }) => {
 	if (IS_CLOUD) {
 		throw new TRPCError({
 			code: "BAD_REQUEST",
-			message: "This is not available on Dokploy Cloud",
+			message: "This is not available on Servrix Cloud",
 		});
 	}
 	return next();

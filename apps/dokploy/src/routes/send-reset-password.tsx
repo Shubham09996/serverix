@@ -114,7 +114,7 @@ function SendResetPassword() {
 						}
 					/>
 					<span className="font-medium text-sm">
-						{whitelabeling?.appName || "Serverix"}
+						{whitelabeling?.appName || "Servrix"}
 					</span>
 				</Link>
 				<CardTitle className="text-2xl font-bold">Reset Password</CardTitle>

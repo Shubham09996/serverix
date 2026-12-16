@@ -20,7 +20,7 @@ import type { RouterContext } from "~/router";
 import appCss from "../styles.css?url";
 
 const DEFAULT_DESCRIPTION =
-	"Serverix — Self-hosted PaaS platform for deploying apps, databases, and workspaces.";
+	"Servrix — Self-hosted PaaS platform for deploying apps, databases, and workspaces.";
 
 const NavigationProgress = () => {
 	const loading = useRouterState({ select: (s) => s.status === "pending" });
@@ -63,7 +63,7 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
 );
 
 const documentHead = (props: DocumentProps | undefined) => {
-	const title = props?.appName || "Serverix";
+	const title = props?.appName || "Servrix";
 	const description = props?.appDescription || DEFAULT_DESCRIPTION;
 	let ogImage = props?.ogImageUrl || "/og.png";
 	if (ogImage.startsWith("/") && props?.baseUrl) {

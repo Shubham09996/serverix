@@ -48,7 +48,7 @@ import {
 } from "./types";
 
 export class BundleFormatError extends Error {
-	constructor(message = "This file is not a valid Dokploy project export") {
+	constructor(message = "This file is not a valid Servrix project export") {
 		super(message);
 		this.name = "BundleFormatError";
 	}
@@ -70,7 +70,7 @@ export const readBundle = async (
 	if (!envelope.success) throw new BundleFormatError();
 	if (envelope.data.formatVersion > BUNDLE_FORMAT_VERSION) {
 		throw new BundleFormatError(
-			"This bundle was created by a newer version of Dokploy. Upgrade Dokploy before importing it.",
+			"This bundle was created by a newer version of Servrix. Upgrade Servrix before importing it.",
 		);
 	}
 	const json = await decryptPayload(envelope.data, passphrase);

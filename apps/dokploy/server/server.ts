@@ -143,7 +143,7 @@ declare global {
 const getDevServer = () => {
 	if (!globalThis.__DOKPLOY_DEV) {
 		throw new Error(
-			"In development start Dokploy with `pnpm dev` (server/dev.mjs).",
+			"In development start Servrix with `pnpm dev` (server/dev.mjs).",
 		);
 	}
 	return globalThis.__DOKPLOY_DEV;
@@ -261,7 +261,7 @@ const createUiHandler = async () => {
 };
 
 const main = async () => {
-	console.log("Running DokployVersion: ", packageInfo.version);
+	console.log("Running ServrixVersion: ", packageInfo.version);
 	let handleUi: Awaited<ReturnType<typeof createUiHandler>>;
 
 	const server = isProd ? http.createServer() : getDevServer().server;
@@ -299,12 +299,12 @@ const main = async () => {
 		? (_req: http.IncomingMessage, res: http.ServerResponse) =>
 				sendJson(res, 404, {
 					error: "Not Found",
-					message: "Dokploy is running headless: only /api is served.",
+					message: "Servrix is running headless: only /api is served.",
 				})
 		: await createUiHandler();
 
 	server.on("error", (error) => {
-		console.error("Dokploy server error", error);
+		console.error("Servrix server error", error);
 		process.exit(1);
 	});
 	if (isProd && !IS_CLOUD) {
@@ -350,6 +350,6 @@ process.on("uncaughtException", (error) => {
 });
 
 main().catch((error) => {
-	console.error("Failed to start the Dokploy server", error);
+	console.error("Failed to start the Servrix server", error);
 	process.exit(1);
 });

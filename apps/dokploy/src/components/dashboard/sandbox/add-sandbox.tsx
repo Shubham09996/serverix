@@ -247,7 +247,7 @@ export const AddSandbox = ({ serverId }: Props) => {
 											<SelectContent>
 												{showLocalOption && (
 													<SelectItem value="dokploy">
-														Serverix Server
+														Servrix Server
 													</SelectItem>
 												)}
 												{servers?.map((server) => (

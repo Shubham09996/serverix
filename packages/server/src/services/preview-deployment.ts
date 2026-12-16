@@ -221,7 +221,7 @@ export const createPreviewDeployment = async (
 		owner: application?.owner || "",
 		repo: application?.repository || "",
 		issue_number: Number.parseInt(schema.pullRequestNumber),
-		body: `### Dokploy Preview Deployment\n\n${runningComment}`,
+		body: `### Servrix Preview Deployment\n\n${runningComment}`,
 	});
 
 	try {
@@ -311,7 +311,7 @@ export const createPreviewDeployment = async (
 				owner: application?.owner || "",
 				repo: application?.repository || "",
 				comment_id: issue.data.id,
-				body: `### Dokploy Preview Deployment\n\n${errorComment}`,
+				body: `### Servrix Preview Deployment\n\n${errorComment}`,
 			})
 			.catch((commentError) =>
 				console.error("Failed to update preview comment:", commentError),

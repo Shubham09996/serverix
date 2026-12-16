@@ -87,7 +87,7 @@ function OwnershipTransfer() {
 					<div className="flex flex-col gap-4 w-full">
 						<CardDescription>
 							<strong className="break-words">{transfer.fromUser.email}</strong>{" "}
-							wants to make you the owner of this Serverix instance
+							wants to make you the owner of this Servrix instance
 							{transfer.organizations.length === 0
 								? "."
 								: transfer.organizations.length === 1

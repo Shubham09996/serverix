@@ -34,7 +34,7 @@ export const PaymentFailedEmail = ({
 	date = "2024-01-01",
 	hostedInvoiceUrl = "https://invoice.stripe.com/example",
 }: TemplateProps) => {
-	const previewText = `Action required: Your Dokploy payment for ${amountDue} failed`;
+	const previewText = `Action required: Your Servrix payment for ${amountDue} failed`;
 	return (
 		<Html>
 			<Head />
@@ -45,10 +45,10 @@ export const PaymentFailedEmail = ({
 						{/* Header */}
 						<Section className="bg-[#09090b] rounded-t-xl px-[40px] py-[32px] text-center">
 							<Img
-								src="https://raw.githubusercontent.com/Dokploy/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
+								src="https://raw.githubusercontent.com/Servrix/website/1305b14577d1516a79a2d121e54dc7406a6785d5/apps/docs/public/logo-dokploy-blackpng.png"
 								width="190"
 								height="120"
-								alt="Serverix"
+								alt="Servrix"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -140,15 +140,15 @@ export const PaymentFailedEmail = ({
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
 								This is an automated email from{" "}
 								<Link
-									href="https://serverix.cloud"
+									href="https://servrix.cloud"
 									className="text-[#71717a] underline"
 								>
-									Serverix Cloud
+									Servrix Cloud
 								</Link>
 								. If you have any questions about your billing, please contact
 								our{" "}
 								<Link
-									href="https://serverix.cloud/support"
+									href="https://servrix.cloud/support"
 									className="text-[#71717a] underline"
 								>
 									support team

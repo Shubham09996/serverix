@@ -659,7 +659,7 @@ export const settingsRouter = createTRPCRouter({
 			throw new TRPCError({
 				code: "BAD_REQUEST",
 				message:
-					"Dokploy is not running as a Docker service, so in-panel updates are unavailable here. Update manually instead.",
+					"Servrix is not running as a Docker service, so in-panel updates are unavailable here. Update manually instead.",
 			});
 		}
 
@@ -839,8 +839,8 @@ export const settingsRouter = createTRPCRouter({
 			});
 
 			openApiDocument.info = {
-				title: "Dokploy API",
-				description: "Endpoints for dokploy",
+				title: "Servrix API",
+				description: "Endpoints for Servrix",
 				version: packageInfo.version,
 			};
 
@@ -926,7 +926,7 @@ export const settingsRouter = createTRPCRouter({
 					throw new TRPCError({
 						code: "PRECONDITION_FAILED",
 						message:
-							"Configure a domain for the Dokploy panel before disabling port 3000",
+							"Configure a domain for the Servrix panel before disabling port 3000",
 					});
 				}
 				if (!isRequestFromPanelHost(ctx.req.headers.host, settings.host)) {

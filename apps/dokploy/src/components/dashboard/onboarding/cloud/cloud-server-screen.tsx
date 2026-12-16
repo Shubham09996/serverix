@@ -9,7 +9,7 @@ import { trackOnboarding } from "./track";
 const STEPS = [
 	{ status: "paid", label: "Payment confirmed" },
 	{ status: "provisioning", label: "Creating the server" },
-	{ status: "configuring", label: "Installing Serverix" },
+	{ status: "configuring", label: "Installing Servrix" },
 	{ status: "ready", label: "Server ready" },
 ];
 
@@ -35,7 +35,7 @@ export const CloudServerScreen = ({ onReady }: Props) => {
 
 	return (
 		<section className="flex flex-col gap-10">
-			<ScreenHeading eyebrow="Serverix Cloud" title="Setting up your server.">
+			<ScreenHeading eyebrow="Servrix Cloud" title="Setting up your server.">
 				{record
 					? `${record.hostname} · about a minute.`
 					: "Confirming your payment."}

@@ -80,8 +80,8 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 
 	const hasServers = servers && servers.length > 0;
 	// Show dropdown logic based on cloud environment
-	// Cloud: show only if there are remote servers (no Dokploy option)
-	// Self-hosted: show only if there are remote servers (Serverix is default, hide if no remote servers)
+	// Cloud: show only if there are remote servers (no Servrix option)
+	// Self-hosted: show only if there are remote servers (Servrix is default, hide if no remote servers)
 	const shouldShowServerDropdown = hasServers;
 
 	const { mutateAsync, isPending, error, isError } =
@@ -201,7 +201,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 											<SelectTrigger>
 												<SelectValue
 													placeholder={
-														showLocalOption ? "Serverix" : "Select a Server"
+														showLocalOption ? "Servrix" : "Select a Server"
 													}
 												/>
 											</SelectTrigger>
@@ -210,7 +210,7 @@ export const AddApplication = ({ environmentId, projectName }: Props) => {
 													{showLocalOption && (
 														<SelectItem value="dokploy">
 															<span className="flex items-center gap-2 justify-between w-full">
-																<span>Dokploy</span>
+																<span>Servrix</span>
 																<span className="text-muted-foreground text-xs self-center">
 																	Default
 																</span>

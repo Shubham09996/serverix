@@ -137,7 +137,7 @@ function Redis() {
 										}
 									>
 										<span className="truncate">
-											{data?.server?.name || "Serverix Server"}
+											{data?.server?.name || "Servrix Server"}
 										</span>
 									</Badge>
 									{data?.server?.serverStatus === "inactive" && (

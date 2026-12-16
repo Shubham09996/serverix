@@ -243,7 +243,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 					{isCloudServer && (
 						<AlertBlock type="info">
 							This is a Cloud Server, so its IP, port, username and SSH key are
-							managed by Serverix Cloud.{" "}
+							managed by Servrix Cloud.{" "}
 							{auth?.role === "owner" && (
 								<Link
 									to="/dashboard/settings/cloud-servers"
@@ -447,7 +447,7 @@ export const HandleServers = ({ serverId, children }: Props) => {
 								</li>
 								<li>
 									<a
-										href=" https://app.americancloud.com/register?ref=dokploy"
+										href=" https://app.americancloud.com/register"
 										className="text-link underline"
 									>
 										American Cloud - Get $20 Credits

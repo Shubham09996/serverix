@@ -1,5 +1,5 @@
 export const CONNECT_STEPS = [
-	"SSH connection from Serverix",
+	"SSH connection from Servrix",
 	"Ubuntu or Debian",
 	"2 GB RAM and 30 GB disk",
 	"Docker and Traefik installed",
@@ -23,8 +23,8 @@ interface ConnectFailure {
 export const CONNECT_FAILURES: Record<ConnectFailKind, ConnectFailure> = {
 	ssh: {
 		step: 0,
-		title: "Serverix couldn't open an SSH connection to the server",
-		body: "The command reached Dokploy, but Serverix couldn't sign in back as root on port 22. A firewall is blocking that port, or SSH doesn't allow root to sign in with a key.",
+		title: "Servrix couldn't open an SSH connection to the server",
+		body: "The command reached Servrix, but Servrix couldn't sign in back as root on port 22. A firewall is blocking that port, or SSH doesn't allow root to sign in with a key.",
 		fix: [
 			"In your provider's firewall or security group, allow inbound TCP on ports 22, 80 and 443.",
 			"Make sure SSH listens on port 22 and allows root to sign in with a key.",
@@ -34,7 +34,7 @@ export const CONNECT_FAILURES: Record<ConnectFailKind, ConnectFailure> = {
 	os: {
 		step: 1,
 		title: "This server isn't running Ubuntu or Debian",
-		body: "Serverix found a different operating system, so it stopped before changing anything.",
+		body: "Servrix found a different operating system, so it stopped before changing anything.",
 		fix: [
 			"Open your provider's dashboard and rebuild the server with Ubuntu 24.04 or Debian 12.",
 			"Run the command from the Connect screen again on the rebuilt server.",
@@ -43,7 +43,7 @@ export const CONNECT_FAILURES: Record<ConnectFailKind, ConnectFailure> = {
 	memory: {
 		step: 2,
 		title: "This server has less than 2 GB of RAM",
-		body: "Serverix needs 2 GB of RAM and 30 GB of disk to build and run apps, so it stopped before installing anything.",
+		body: "Servrix needs 2 GB of RAM and 30 GB of disk to build and run apps, so it stopped before installing anything.",
 		fix: [
 			"Resize the server to at least 2 GB of RAM in your provider's dashboard.",
 			"Wait for the resize to finish.",
@@ -53,7 +53,7 @@ export const CONNECT_FAILURES: Record<ConnectFailKind, ConnectFailure> = {
 	disk: {
 		step: 2,
 		title: "This server has less than 30 GB of disk",
-		body: "Serverix needs 2 GB of RAM and 30 GB of disk to build and run apps, so it stopped before installing anything.",
+		body: "Servrix needs 2 GB of RAM and 30 GB of disk to build and run apps, so it stopped before installing anything.",
 		fix: [
 			"Resize the server's disk to at least 30 GB in your provider's dashboard.",
 			"Wait for the resize to finish.",
@@ -72,10 +72,10 @@ export const CONNECT_FAILURES: Record<ConnectFailKind, ConnectFailure> = {
 	setup: {
 		step: 3,
 		title: "Installing Docker and Traefik didn't finish",
-		body: "Serverix connected to the server, but the install stopped before it was ready.",
+		body: "Servrix connected to the server, but the install stopped before it was ready.",
 		fix: [
 			"Make sure the server can reach the internet and nothing else is using ports 80 and 443.",
-			"Check again from this page. Serverix retries the install.",
+			"Check again from this page. Servrix retries the install.",
 		],
 	},
 };

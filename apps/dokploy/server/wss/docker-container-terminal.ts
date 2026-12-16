@@ -49,7 +49,7 @@ export const setupDockerContainerTerminalWebSocketServer = (
 		const { user, session } = await validateRequest(req);
 		auditWssConnection(ws, req, { user, session });
 		if (!(await hasPlanOverWss(user, session))) {
-			ws.close(4003, "Subscribe to a plan to use Dokploy");
+			ws.close(4003, "Subscribe to a plan to use Servrix");
 			return;
 		}
 		if (isSignInBlockedOverWss(session)) {

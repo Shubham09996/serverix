@@ -6,7 +6,7 @@ const appDir = path.resolve(import.meta.dirname, "..");
 // Loaded before @dokploy/server, which reads its configuration at import time.
 config({ path: path.join(appDir, ".env") });
 
-// In development Dokploy keeps its files under <cwd>/.docker.
+// In development Servrix keeps its files under <cwd>/.docker.
 if (process.env.NODE_ENV !== "production") {
 	process.chdir(appDir);
 }

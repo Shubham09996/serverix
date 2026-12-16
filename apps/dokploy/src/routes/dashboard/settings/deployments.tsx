@@ -55,7 +55,7 @@ function Page() {
 							</AlertBlock>
 							<div className="flex flex-col gap-2">
 								<p className="text-sm font-medium text-muted-foreground">
-									Serverix Server
+									Servrix Server
 								</p>
 								<BuildsConcurrency />
 							</div>

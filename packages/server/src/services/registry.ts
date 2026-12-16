@@ -268,9 +268,9 @@ export const findAllRegistryByOrganizationId = async (
 };
 
 /**
- * Re-runs `docker login` on the Dokploy host for every stored cloud registry.
+ * Re-runs `docker login` on the Servrix host for every stored cloud registry.
  * Docker's credential store (~/.docker/config.json) lives outside the database
- * and the Dokploy data directory, so it is not recovered by a restore.
+ * and the Servrix data directory, so it is not recovered by a restore.
  */
 export const reloginAllRegistries = async (
 	emit?: (log: string) => void,

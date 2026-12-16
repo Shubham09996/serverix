@@ -121,7 +121,7 @@ export const CompleteStep = ({ projectId, environmentId, onFinish }: Props) => {
 				</Button>
 				<Button variant="ghost" asChild>
 					<a
-						href="https://serverix.cloud/docs"
+						href="https://servrix.cloud/docs"
 						target="_blank"
 						className="flex items-center gap-1.5"
 						rel="noopener"
