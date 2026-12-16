@@ -95,7 +95,7 @@ export const Route = createFileRoute("/register")({
 				throw redirect({ to: "/dashboard/home", search });
 			}
 		} else if (await context.trpc.settings.isAdminPresent.fetch()) {
-			throw redirect({ to: "/" });
+			throw redirect({ to: "/login" });
 		}
 		return { isCloud };
 	},
@@ -166,7 +166,7 @@ const Register = () => {
 			});
 			if (!isCloud) {
 				await queryClient.invalidateQueries({ refetchType: "none" });
-				navigate({ to: "/" });
+				navigate({ to: "/login" });
 			} else {
 				pushToDataLayer("sign_up", { method: "email" });
 				setData(data);
@@ -325,7 +325,7 @@ const Register = () => {
 								{isCloud && (
 									<div className="mt-4 text-center text-sm flex gap-2 text-muted-foreground">
 										Already have account?
-										<Link className="underline" to="/">
+										<Link className="underline" to="/login">
 											Sign in
 										</Link>
 									</div>

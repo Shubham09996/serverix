@@ -1037,7 +1037,11 @@ export default function Page({ children }: Props) {
 												<SidebarMenuButton
 													asChild
 													tooltip={item.title}
-													className={cn(isActive && "bg-border")}
+													className={cn(
+														"transition-colors",
+														isActive &&
+															"bg-primary/15 text-primary border border-primary/20 font-medium hover:bg-primary/20",
+													)}
 												>
 													<Link
 														to={item.url}
@@ -1072,7 +1076,11 @@ export default function Page({ children }: Props) {
 																<SidebarMenuSubItem key={subItem.title}>
 																	<SidebarMenuSubButton
 																		asChild
-																		className={cn(isActive && "bg-border")}
+																		className={cn(
+														"transition-colors",
+														isActive &&
+															"bg-primary/15 text-primary border border-primary/20 font-medium hover:bg-primary/20",
+													)}
 																	>
 																		<Link
 																			to={subItem.url}
@@ -1126,7 +1134,11 @@ export default function Page({ children }: Props) {
 												<SidebarMenuButton
 													asChild
 													tooltip={item.title}
-													className={cn(isActive && "bg-border")}
+													className={cn(
+														"transition-colors",
+														isActive &&
+															"bg-primary/15 text-primary border border-primary/20 font-medium hover:bg-primary/20",
+													)}
 												>
 													<Link
 														to={item.url}
@@ -1161,7 +1173,11 @@ export default function Page({ children }: Props) {
 																<SidebarMenuSubItem key={subItem.title}>
 																	<SidebarMenuSubButton
 																		asChild
-																		className={cn(isActive && "bg-border")}
+																		className={cn(
+														"transition-colors",
+														isActive &&
+															"bg-primary/15 text-primary border border-primary/20 font-medium hover:bg-primary/20",
+													)}
 																	>
 																		<Link
 																			to={subItem.url}

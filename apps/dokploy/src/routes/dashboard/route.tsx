@@ -9,7 +9,7 @@ export const Route = createFileRoute("/dashboard")({
 			// An expired verification link lands here with ?error=; the login page shows it.
 			const { error } = location.search as { error?: unknown };
 			throw redirect({
-				to: "/",
+				to: "/login",
 				search: typeof error === "string" ? { error } : {},
 			});
 		}

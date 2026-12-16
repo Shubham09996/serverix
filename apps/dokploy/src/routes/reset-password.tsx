@@ -115,7 +115,7 @@ function ResetPassword() {
 			setError(error.message || "An error occurred");
 		} else {
 			toast.success("Password reset successfully");
-			navigate({ to: "/" });
+			navigate({ to: "/login" });
 		}
 		setIsLoading(false);
 	};
@@ -203,7 +203,7 @@ function ResetPassword() {
 								</div>
 
 								<div className="text-center text-sm flex gap-2 text-muted-foreground">
-									<Link to="/">Sign in</Link>
+									<Link to="/login">Sign in</Link>
 								</div>
 							</form>
 						</Form>

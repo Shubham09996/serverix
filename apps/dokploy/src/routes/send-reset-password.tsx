@@ -169,7 +169,7 @@ function SendResetPassword() {
 
 						<div className="flex flex-row justify-between flex-wrap">
 							<div className="mt-4 text-center text-sm flex flex-row justify-center gap-2">
-								<Link className="hover:underline text-muted-foreground" to="/">
+								<Link className="hover:underline text-muted-foreground" to="/login">
 									Login
 								</Link>
 							</div>

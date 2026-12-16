@@ -214,7 +214,7 @@ const Invitation = () => {
 							</AlertBlock>
 
 							<Button asChild variant="default" className="w-full">
-								<Link to="/">Sign In</Link>
+								<Link to="/login">Sign In</Link>
 							</Button>
 						</div>
 					) : (
