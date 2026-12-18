@@ -19,17 +19,17 @@ export interface Template {
 	domains?: DomainSchema[];
 }
 
+export const DEFAULT_APP_BASE_DOMAIN =
+	process.env.SERVRIX_APP_DOMAIN || "servrix.cloud";
+
 export const generateRandomDomain = ({
-	serverIp,
 	projectName,
 }: {
 	serverIp: string;
 	projectName: string;
 }): string => {
 	const hash = randomBytes(3).toString("hex");
-	const slugIp = serverIp.replaceAll(".", "-");
-
-	return `${projectName}-${hash}${slugIp === "" ? "" : `-${slugIp}`}.sslip.io`;
+	return `${projectName}-${hash}.${DEFAULT_APP_BASE_DOMAIN}`;
 };
 
 export const generateHash = (projectName: string, quantity = 3): string => {

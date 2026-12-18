@@ -192,7 +192,7 @@ export const createPreviewDeployment = async (
 		where: eq(organization.id, application.environment.project.organizationId),
 	});
 	const generateDomain = await generateWildcardDomain(
-		application.previewWildcard || "*.sslip.io",
+		application.previewWildcard || "*.servrix.cloud",
 		appName,
 		application.server?.ipAddress || "",
 		org?.ownerId || "",

@@ -313,7 +313,7 @@ export const ForwardAuthServers = () => {
 													variant="secondary"
 													size="icon"
 													isLoading={isGenerating}
-													title="Generate sslip.io domain"
+													title="Generate servrix.cloud domain"
 													onClick={() => handleGenerateDomain(srv.serverId)}
 												>
 													<Dices className="size-4 text-muted-foreground" />

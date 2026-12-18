@@ -620,7 +620,7 @@ export const previewViolation = (
 	},
 ) => {
 	if (!preview.active) return null;
-	const wildcard = (preview.wildcard || "*.sslip.io").toLowerCase();
+	const wildcard = (preview.wildcard || "*.servrix.cloud").toLowerCase();
 	if (!restriction.patterns.includes(wildcard)) {
 		return `Your role can only use preview wildcards: ${restriction.patterns.join(", ")}`;
 	}

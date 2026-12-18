@@ -595,7 +595,7 @@ export const AddDomain = ({ id, type, domainId = "", children }: Props) => {
 																sideOffset={5}
 																className="max-w-40"
 															>
-																<p>Generate sslip.io domain</p>
+																<p>Generate servrix.cloud domain</p>
 															</TooltipContent>
 														</Tooltip>
 													</TooltipProvider>

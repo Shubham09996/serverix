@@ -393,7 +393,7 @@ export const assertPreviewMatchesAuthSettings = (
 	settings: { baseDomain: string; https: boolean },
 	preview: { previewWildcard: string | null; previewHttps: boolean },
 ) => {
-	const wildcard = preview.previewWildcard || "*.sslip.io";
+	const wildcard = preview.previewWildcard || "*.servrix.cloud";
 	const baseDomain = settings.baseDomain.toLowerCase();
 	if (
 		!wildcard.startsWith("*.") ||
